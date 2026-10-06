@@ -158,3 +158,10 @@ If weaknesses are observed, parser-assisted or document-intelligence approaches 
 The existing FieldWorker infrastructure appears sufficient to build the first AI Form Ingestion prototype without training a new model or immediately introducing a separate PDF extraction service.
 
 This conclusion should be validated experimentally using representative state forms during Sprint 2.
+
+## References
+
+- FieldWorker. *AI Form Ingestion & Community Form Packs - Project Specification.* Internal project documentation.
+- Microsoft. "Use file inputs with Azure OpenAI models." Azure OpenAI documentation. https://learn.microsoft.com/azure/foundry/openai/how-to/responses
+- Microsoft. "Structured outputs with Azure OpenAI." Azure OpenAI documentation. https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs
+- Form.io. "Components JSON Schema." Form.io documentation. https://github.com/formio/formio.js/wiki/Components-JSON-Schema

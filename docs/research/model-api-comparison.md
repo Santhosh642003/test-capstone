@@ -230,3 +230,13 @@ Process representative forms using the existing GPT-4.1 workflow and measure:
 Record failure categories.
 
 Only introduce parser-assisted or document-intelligence alternatives where they address observed failure categories.
+
+## References
+
+- FieldWorker. *AI Form Ingestion & Community Form Packs - Project Specification.* Internal project documentation.
+- Microsoft. "Use file inputs with Azure OpenAI models." Azure OpenAI documentation. https://learn.microsoft.com/azure/foundry/openai/how-to/responses
+- Microsoft. "Structured outputs with Azure OpenAI." Azure OpenAI documentation. https://learn.microsoft.com/azure/ai-services/openai/how-to/structured-outputs
+- Microsoft. "Azure AI Document Intelligence - Layout Model." Microsoft Learn. https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/layout
+- Google Cloud. "Form Parser." Document AI documentation. https://cloud.google.com/document-ai/docs/form-parser
+- Amazon Web Services. "AnalyzeDocument." Amazon Textract API Reference. https://docs.aws.amazon.com/textract/latest/APIReference/API_AnalyzeDocument.html
+- Form.io. "Components JSON Schema." Form.io documentation. https://github.com/formio/formio.js/wiki/Components-JSON-Schema

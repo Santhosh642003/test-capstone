@@ -251,3 +251,12 @@ Do not introduce Azure Document Intelligence, Google Document AI, or Amazon Text
 No parser accuracy claim should be made until the tools have been evaluated on representative FieldWorker state forms.
 
 The next step is empirical evaluation, not selecting a parser solely from documentation.
+
+## References
+
+- Microsoft. "Use file inputs with Azure OpenAI models." Azure OpenAI documentation. https://learn.microsoft.com/azure/foundry/openai/how-to/responses
+- PyMuPDF. "Text Extraction." PyMuPDF documentation. https://pymupdf.readthedocs.io/en/latest/recipes-text.html
+- pdfplumber. Project documentation and table extraction documentation. https://github.com/jsvine/pdfplumber
+- Microsoft. "Azure AI Document Intelligence - Layout Model." Microsoft Learn. https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/layout
+- Google Cloud. "Form Parser." Document AI documentation. https://cloud.google.com/document-ai/docs/form-parser
+- Amazon Web Services. "AnalyzeDocument." Amazon Textract API Reference. https://docs.aws.amazon.com/textract/latest/APIReference/API_AnalyzeDocument.html
