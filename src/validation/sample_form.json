@@ -1,0 +1,30 @@
+
+{
+  "formTitle": "Sample Applicant Information Form",
+  "components": [
+    {
+      "type": "textfield",
+      "key": "applicantName",
+      "label": "Applicant Name",
+      "required": true,
+      "sourcePage": 1,
+      "needsReview": false
+    },
+    {
+      "type": "datetime",
+      "key": "dateOfBirth",
+      "label": "Date of Birth",
+      "required": false,
+      "sourcePage": 1,
+      "needsReview": false
+    },
+    {
+      "type": "checkbox",
+      "key": "acknowledgement",
+      "label": "I acknowledge the information provided",
+      "required": true,
+      "sourcePage": 1,
+      "needsReview": false
+    }
+  ]
+}
