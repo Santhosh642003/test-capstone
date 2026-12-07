@@ -131,18 +131,24 @@ const validate = (form) => {
   return [...new Set(errors)];
 };
 
-// Flags raised regardless of what the model said about its own confidence (brief section 6).
+// Same label, ignoring case, spacing and decoration punctuation ("Date Signed", "date signed:" and "Date Signed *" are one label).
+const labelKey = (s) => String(s === undefined || s === null ? '' : s).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
+  .replace(/^[.,:;*()[\]{}"'!?_\u2022\s]+|[.,:;*()[\]{}"'!?_\u2022\s]+$/g, '');
+
+// Flags raised regardless of what the model said about its own confidence (brief section 6). EVERY occurrence of a repeated field
+// label is flagged, whatever its type (signatures and dates included), so a reviewer sees all of them, not a sample.
 const heuristicFlags = (c, allFields = []) => {
   const flags = [];
   const label = String(c.label || '').trim();
   if (label.length < 3) flags.push('Very short label');
   if (OPTION_TYPES.has(c.type) && Array.isArray(c.values) && c.values.length < 2) flags.push('Choice field with a single option');
   if (c.type === 'select' && ((c.data && c.data.values) || []).length < 2) flags.push('Dropdown with fewer than two options');
-  if (label && allFields.filter((f) => String(f.label || '').trim().toLowerCase() === label.toLowerCase() && f.type !== 'signature').length > 1 && c.type !== 'datetime') {
-    flags.push('Duplicate label');
-  }
+  const key = labelKey(label);
+  if (key && allFields.filter((f) => labelKey(f.label) === key).length > 1) flags.push('Duplicate label');
+  const optionLabels = (c.type === 'select' ? (c.data && c.data.values) || [] : (OPTION_TYPES.has(c.type) ? c.values || [] : [])).map((o) => labelKey(o && o.label)).filter(Boolean);
+  if (new Set(optionLabels).size < optionLabels.length) flags.push('Duplicate option label');
   if (/\*\s*$/.test(label) && !(c.validate && c.validate.required)) flags.push('Label ends with * but field is not required');
   return flags;
 };
 
-module.exports = { SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, repair, validate, heuristicFlags };
+module.exports = { labelKey, SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, repair, validate, heuristicFlags };

@@ -88,7 +88,7 @@ const runJob = async (jobId, buffer, filename) => {
     });
     // Token usage and timing only; never the PDF or the model output.
     logger.info({ jobId, promptVersion: result.usage.promptVersion, model: result.usage.model, pages: result.usage.pages, tokens: result.usage.promptTokens + result.usage.completionTokens, seconds: result.usage.seconds, problems: result.problems.length }, 'form ingestion finished');
-    jobs.updateJob(jobId, { status: 'done', progress: 100, result: { definition: result.definition, fields: result.fields, problems: result.problems, usage: result.usage } });
+    jobs.updateJob(jobId, { status: 'done', progress: 100, result: { definition: result.definition, fields: result.fields, problems: result.problems, skippedRegions: result.skippedRegions, checks: result.checks, usage: result.usage } });
   } catch (err) {
     logger.error({ err, jobId }, 'form ingestion failed');
     const info = ingestion.describeFoundryError(err);
