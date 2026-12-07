@@ -135,20 +135,37 @@ const validate = (form) => {
 const labelKey = (s) => String(s === undefined || s === null ? '' : s).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim()
   .replace(/^[.,:;*()[\]{}"'!?_\u2022\s]+|[.,:;*()[\]{}"'!?_\u2022\s]+$/g, '');
 
+// The panel or table each input component sits in: its nearest ancestor that has a title or label (null = no section context).
+// Used only to decide whether two same-label fields can be told apart by the section they are in.
+const sectionContexts = (form) => {
+  const out = new Map();
+  const visit = (list, ctx) => (list || []).forEach((c) => {
+    if (!c || typeof c !== 'object') return;
+    if (!LAYOUT_TYPES.has(c.type)) out.set(c, ctx);
+    const next = (c.title || c.label) && (Array.isArray(c.components) || Array.isArray(c.columns)) ? c : ctx;
+    visit(c.components, next);
+    (c.columns || []).forEach((col) => visit(col && col.components, next));
+  });
+  visit(form && form.components, null);
+  return out;
+};
+
 // Flags raised regardless of what the model said about its own confidence (brief section 6). EVERY occurrence of a repeated field
 // label is flagged, whatever its type (signatures and dates included), so a reviewer sees all of them, not a sample.
-const heuristicFlags = (c, allFields = []) => {
+// With `contexts` (from sectionContexts) a repeat is flagged only when the same label appears more than once inside the same panel
+// or table, or when there is no section context (null) to separate the copies; a label repeated across different panels is not.
+const heuristicFlags = (c, allFields = [], contexts = null) => {
   const flags = [];
   const label = String(c.label || '').trim();
   if (label.length < 3) flags.push('Very short label');
   if (OPTION_TYPES.has(c.type) && Array.isArray(c.values) && c.values.length < 2) flags.push('Choice field with a single option');
   if (c.type === 'select' && ((c.data && c.data.values) || []).length < 2) flags.push('Dropdown with fewer than two options');
   const key = labelKey(label);
-  if (key && allFields.filter((f) => labelKey(f.label) === key).length > 1) flags.push('Duplicate label');
+  if (key && allFields.filter((f) => labelKey(f.label) === key && (!contexts || contexts.get(f) === contexts.get(c))).length > 1) flags.push('Duplicate label');
   const optionLabels = (c.type === 'select' ? (c.data && c.data.values) || [] : (OPTION_TYPES.has(c.type) ? c.values || [] : [])).map((o) => labelKey(o && o.label)).filter(Boolean);
   if (new Set(optionLabels).size < optionLabels.length) flags.push('Duplicate option label');
   if (/\*\s*$/.test(label) && !(c.validate && c.validate.required)) flags.push('Label ends with * but field is not required');
   return flags;
 };
 
-module.exports = { labelKey, SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, repair, validate, heuristicFlags };
+module.exports = { labelKey, SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, sectionContexts, repair, validate, heuristicFlags };

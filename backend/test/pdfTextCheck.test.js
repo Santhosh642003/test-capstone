@@ -73,6 +73,23 @@ test('repeated labels: EVERY occurrence is flagged, whatever the type, ignoring 
   assert.ok(heuristicFlags({ type: 'radio', label: 'Pick', values: [{ label: 'Yes' }, { label: 'yes ' }] }, []).includes('Duplicate option label'));
 });
 
+test('repeated labels with section context: flagged only inside the same panel or table, or with no context', () => {
+  const { sectionContexts } = require('../helpers/formioSubset');
+  const mk = (key, label) => ({ type: 'textfield', key, label, input: true });
+  const form = { components: [
+    { type: 'panel', key: 'p1', title: 'Consumer', components: [mk('n1', 'Name'), mk('d1', 'Date'), mk('d2', 'Date')] },
+    { type: 'panel', key: 'p2', title: 'Reporter', components: [mk('n2', 'Name'), { type: 'datagrid', key: 'g', label: 'Contacts', components: [mk('n3', 'Name')] }] },
+    mk('top1', 'Signature'), mk('top2', 'Signature'),
+  ] };
+  const all = [];
+  const collect = (l) => l.forEach((c) => { if (c.components) collect(c.components); else all.push(c); });
+  collect(form.components);
+  const ctx = sectionContexts(form);
+  const flagged = Object.fromEntries(all.map((c) => [c.key, heuristicFlags(c, all, ctx).includes('Duplicate label')]));
+  assert.deepStrictEqual(flagged, { n1: false, d1: true, d2: true, n2: false, n3: false, top1: true, top2: true });
+  assert.ok(heuristicFlags(all[0], all).includes('Duplicate label'), 'without contexts the old every-occurrence rule applies');
+});
+
 test('the manifest carries the new flags, so smoke counts them as flagged', async () => {
   const pdf = await makePdf([['Relationship: Family-Guardian   Friend', 'The incident date and the report date are both printed on this page of the form']]);
   const model = async () => ({ content: JSON.stringify({ definition: { components: [

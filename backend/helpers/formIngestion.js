@@ -9,7 +9,7 @@ const {
   RATE_LIMIT_STATUSES, FoundryRateLimitError, retryAfterFromHeaders, runFoundryRequest,
 } = require('./foundryRateLimit');
 const {
-  SUPPORTED_TYPES, LAYOUT_TYPES, walk, flattenFields, repair, validate, heuristicFlags,
+  SUPPORTED_TYPES, LAYOUT_TYPES, walk, flattenFields, sectionContexts, repair, validate, heuristicFlags,
 } = require('./formioSubset');
 
 const {
@@ -246,6 +246,7 @@ const buildManifest = (definition, modelFields, renames, extraFlags = new Map())
   });
   const fields = flattenFields(definition);
   const comps = fields.map((f) => f.component);
+  const contexts = sectionContexts(definition);
 
   // Nearest datagrid ancestor of every input component. A table's columns are not separate things on the page, so a
   // column the model did not list inherits its table's page and confidence instead of being reported as missing.
@@ -265,7 +266,7 @@ const buildManifest = (definition, modelFields, renames, extraFlags = new Map())
   return fields.map(({ component: c, parent }) => {
     const m = byKey.get(c.key);
     const grid = gridOf.get(c);
-    const flags = [...heuristicFlags(c, comps), ...(extraFlags.get(c.key) || [])];
+    const flags = [...heuristicFlags(c, comps, contexts), ...(extraFlags.get(c.key) || [])];
     const notes = [];
     let sourcePage;
     let confidence;
