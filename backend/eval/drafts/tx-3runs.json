@@ -1,0 +1,446 @@
+{
+  "note": "Smoke-test output. Plumbing check on one PDF, not an accuracy measurement. Contains no credentials.",
+  "generatedAt": "2026-10-30T20:02:52.978Z",
+  "promptVersion": "ff-0.1.0",
+  "deployment": "gpt-4.1",
+  "jsonMode": "json",
+  "pdf": "h1700-3.pdf",
+  "pages": 1,
+  "usage": {
+    "promptTokens": 2255,
+    "completionTokens": 2025,
+    "seconds": 27.6,
+    "modelCalls": 1
+  },
+  "validatorErrors": [],
+  "definition": {
+    "display": "form",
+    "components": [
+      {
+        "type": "panel",
+        "key": "individualServicePlanSignaturePage",
+        "title": "Individual Service Plan – Signature Page",
+        "input": false,
+        "components": [
+          {
+            "type": "columns",
+            "key": "planDatesRow",
+            "input": false,
+            "columns": [
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "individualServicePlanBeginDate",
+                    "label": "Individual Service Plan Begin Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "individualServicePlanEndDate",
+                    "label": "Individual Service Plan End Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "revisionDate",
+                    "label": "Revision Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "columns",
+            "key": "applicantInfoRow",
+            "input": false,
+            "columns": [
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "applicantOrMemberName",
+                    "label": "Applicant or Member Name",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "applicantOrMemberSocialSecurityNo",
+                    "label": "Applicant or Member Social Security No.",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "applicantOrMemberMedicaidIdNo",
+                    "label": "Applicant or Member Medicaid ID No.",
+                    "input": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "content",
+            "key": "freedomOfChoice",
+            "html": "<b>Freedom of Choice:</b> I understand that the STAR+PLUS Home and Community Based Services (HCBS) program may be an alternative to nursing facility services. I was informed about the program and its limitations and I freely choose services through the STAR+PLUS HCBS program.",
+            "input": false
+          },
+          {
+            "type": "content",
+            "key": "acknowledgementAndAcceptance",
+            "html": "<b>Acknowledgement and Acceptance of the Individual Service Plan:</b> I, the applicant, member or authorized representative, completed Form 1701, Support Plan Narrative, together with my service coordinator. I acknowledge review of the waiver services shown on Form H1700-1, Individual Service Plan and agree that they match the goals I identified for myself on Form 1701. I also acknowledge review of the program items or services identified on Form H1700-2, Individual Service Plan – Addendum. I accept my person-centered service plan as appropriate to meet my assessed medical, functional and cognitive needs and to help me achieve my goals. I understand the state of Texas will not pay for the services on the plan until all eligibility decisions are made and waiver services are authorized by Texas Health and Human Services Commission.",
+            "input": false
+          },
+          {
+            "type": "content",
+            "key": "applicantOrMemberOrAuthorizedRepresentativeLabel",
+            "html": "Applicant, Member or Authorized Representative:",
+            "input": false
+          },
+          {
+            "type": "columns",
+            "key": "applicantSignatureRow",
+            "input": false,
+            "columns": [
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "applicantPrintedName",
+                    "label": "Printed Name",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "signature",
+                    "key": "applicantSignature",
+                    "label": "Signature",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "applicantDate",
+                    "label": "Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "content",
+            "key": "witnessIfApplicableLabel",
+            "html": "Witness, if applicable:",
+            "input": false
+          },
+          {
+            "type": "columns",
+            "key": "witnessSignatureRow",
+            "input": false,
+            "columns": [
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "witnessPrintedName",
+                    "label": "Printed Name",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "signature",
+                    "key": "witnessSignature",
+                    "label": "Signature",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "witnessDate",
+                    "label": "Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "content",
+            "key": "serviceCoordinatorVerification",
+            "html": "<b>Service Coordinator Verification:</b> I verify assessment of the applicant or member to establish or maintain eligibility for the STAR+PLUS HCBS program. Medical need and rationale were established on Form H1700-2, Individual Service Plan – Addendum. The waiver services identified are based on the goals the applicant or member identified for himself or herself on Form 1701, Support Plan Narrative. The waiver services identified are also necessary and appropriate to meet the applicant or member's needs.",
+            "input": false
+          },
+          {
+            "type": "content",
+            "key": "serviceCoordinatorLabel",
+            "html": "Service Coordinator:",
+            "input": false
+          },
+          {
+            "type": "columns",
+            "key": "serviceCoordinatorSignatureRow",
+            "input": false,
+            "columns": [
+              {
+                "components": [
+                  {
+                    "type": "textfield",
+                    "key": "serviceCoordinatorPrintedName",
+                    "label": "Printed Name",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "signature",
+                    "key": "serviceCoordinatorSignature",
+                    "label": "Signature",
+                    "input": true
+                  }
+                ]
+              },
+              {
+                "components": [
+                  {
+                    "type": "datetime",
+                    "key": "serviceCoordinatorDate",
+                    "label": "Date",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "key": "individualServicePlanBeginDate",
+      "type": "datetime",
+      "label": "Individual Service Plan Begin Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "individualServicePlanEndDate",
+      "type": "datetime",
+      "label": "Individual Service Plan End Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "revisionDate",
+      "type": "datetime",
+      "label": "Revision Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "applicantOrMemberName",
+      "type": "textfield",
+      "label": "Applicant or Member Name",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "applicantOrMemberSocialSecurityNo",
+      "type": "textfield",
+      "label": "Applicant or Member Social Security No.",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "applicantOrMemberMedicaidIdNo",
+      "type": "textfield",
+      "label": "Applicant or Member Medicaid ID No.",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "applicantPrintedName",
+      "type": "textfield",
+      "label": "Printed Name",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "applicantSignature",
+      "type": "signature",
+      "label": "Signature",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "applicantDate",
+      "type": "datetime",
+      "label": "Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "witnessPrintedName",
+      "type": "textfield",
+      "label": "Printed Name",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "witnessSignature",
+      "type": "signature",
+      "label": "Signature",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "witnessDate",
+      "type": "datetime",
+      "label": "Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "serviceCoordinatorPrintedName",
+      "type": "textfield",
+      "label": "Printed Name",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "serviceCoordinatorSignature",
+      "type": "signature",
+      "label": "Signature",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "serviceCoordinatorDate",
+      "type": "datetime",
+      "label": "Date",
+      "section": "",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    }
+  ],
+  "autoRepairs": [
+    {
+      "change": "set-input",
+      "key": "freedomOfChoice",
+      "value": false
+    },
+    {
+      "change": "set-input",
+      "key": "acknowledgementAndAcceptance",
+      "value": false
+    },
+    {
+      "change": "set-input",
+      "key": "applicantOrMemberOrAuthorizedRepresentativeLabel",
+      "value": false
+    },
+    {
+      "change": "set-input",
+      "key": "witnessIfApplicableLabel",
+      "value": false
+    },
+    {
+      "change": "set-input",
+      "key": "serviceCoordinatorVerification",
+      "value": false
+    },
+    {
+      "change": "set-input",
+      "key": "serviceCoordinatorLabel",
+      "value": false
+    }
+  ]
+}

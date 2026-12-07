@@ -1,0 +1,928 @@
+{
+  "note": "Smoke-test output. Plumbing check on one PDF, not an accuracy measurement. Contains no credentials.",
+  "generatedAt": "2026-10-30T19:43:01.650Z",
+  "promptVersion": "ff-0.1.0",
+  "deployment": "gpt-4.1",
+  "jsonMode": "json",
+  "pdf": "A7UIR.pdf",
+  "pages": 2,
+  "usage": {
+    "promptTokens": 3235,
+    "completionTokens": 3328,
+    "seconds": 46.6,
+    "modelCalls": 1
+  },
+  "validatorErrors": [],
+  "definition": {
+    "display": "form",
+    "components": [
+      {
+        "type": "panel",
+        "key": "incidentInformation",
+        "title": "INITIAL INCIDENT REPORT FORM",
+        "input": false,
+        "components": [
+          {
+            "type": "textfield",
+            "key": "providerAgencyFacility",
+            "label": "DDD – Provider/Agency/Facility",
+            "input": true
+          },
+          {
+            "type": "datetime",
+            "key": "dateOfIncident",
+            "label": "Date of Incident",
+            "input": true,
+            "enableTime": false
+          },
+          {
+            "type": "textfield",
+            "key": "timeOfIncident",
+            "label": "Time of Incident",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "shift",
+            "label": "Shift",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "addressCommunityOnly",
+            "label": "Address (community only)",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "residenceType",
+            "label": "Residence Type",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "vidNumber",
+            "label": "VID#",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "region",
+            "label": "Region",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "incidentCode",
+            "label": "Incident Code",
+            "input": true
+          },
+          {
+            "type": "radio",
+            "key": "reportingCode",
+            "label": "Reporting Code: (check one)",
+            "input": true,
+            "values": [
+              {
+                "label": "A+",
+                "value": "aPlus"
+              },
+              {
+                "label": "A",
+                "value": "a"
+              },
+              {
+                "label": "B",
+                "value": "b"
+              }
+            ]
+          },
+          {
+            "type": "textfield",
+            "key": "incidentTypeCode",
+            "label": "Incident Type Code:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "incidentType",
+            "label": "Incident Type:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "locationOfIncident",
+            "label": "Location of Incident:",
+            "input": true
+          },
+          {
+            "type": "textarea",
+            "key": "description",
+            "label": "Description:",
+            "input": true,
+            "rows": 3
+          },
+          {
+            "type": "datagrid",
+            "key": "roleTable",
+            "label": "Role Table",
+            "input": true,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "role",
+                "label": "Role",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "nameLastFirst",
+                "label": "Name (last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "status",
+                "label": "Status",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerIdOrStaffTitle",
+                "label": "Consumer ID #/Staff Title",
+                "input": true
+              },
+              {
+                "type": "number",
+                "key": "age",
+                "label": "Age",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "sex",
+                "label": "Sex",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "injuryLevel",
+                "label": "Injury Level",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "guardianshipStatus",
+                "label": "Guardianship Status:",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "caseManager",
+                "label": "Case Manager:",
+                "input": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "panel",
+        "key": "incidentFollowup",
+        "title": "Incident Follow-up",
+        "input": false,
+        "components": [
+          {
+            "type": "radio",
+            "key": "incidentStatus",
+            "label": "Incident Status: (check one)",
+            "input": true,
+            "values": [
+              {
+                "label": "Pending",
+                "value": "pending"
+              },
+              {
+                "label": "Closed",
+                "value": "closed"
+              }
+            ]
+          },
+          {
+            "type": "datetime",
+            "key": "dateFirstKnownToStaff",
+            "label": "Date First Known to Staff:",
+            "input": true,
+            "enableTime": false
+          },
+          {
+            "type": "selectboxes",
+            "key": "whoHasBeenNotified",
+            "label": "Who Has Been Notified: (check all that apply)",
+            "input": true,
+            "values": [
+              {
+                "label": "DYFS",
+                "value": "dyfs"
+              },
+              {
+                "label": "Ombudsman",
+                "value": "ombudsman"
+              },
+              {
+                "label": "Adult Protective Serv.",
+                "value": "adultProtectiveServ"
+              },
+              {
+                "label": "Prosecutor",
+                "value": "prosecutor"
+              },
+              {
+                "label": "Special Response Unit",
+                "value": "specialResponseUnit"
+              },
+              {
+                "label": "Office of Licensing",
+                "value": "officeOfLicensing"
+              },
+              {
+                "label": "Dept. of Health",
+                "value": "deptOfHealth"
+              },
+              {
+                "label": "Dept Comm Affairs",
+                "value": "deptCommAffairs"
+              },
+              {
+                "label": "Family",
+                "value": "family"
+              },
+              {
+                "label": "B Guardianship Serv.",
+                "value": "bGuardianshipServ"
+              },
+              {
+                "label": "Human Services Police",
+                "value": "humanServicesPolice"
+              },
+              {
+                "label": "Other",
+                "value": "other"
+              },
+              {
+                "label": "Guardian",
+                "value": "guardian"
+              },
+              {
+                "label": "Medical Examiner",
+                "value": "medicalExaminer"
+              }
+            ]
+          },
+          {
+            "type": "datagrid",
+            "key": "notifiedPersons",
+            "label": "Name / Org/Relation / Date / Time",
+            "input": true,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "name",
+                "label": "Name",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "orgRelation",
+                "label": "Org/Relation",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "date",
+                "label": "Date",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "time",
+                "label": "Time",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "selectboxes",
+            "key": "actionsTakenOrToBeTaken",
+            "label": "Actions Taken or To Be Taken:",
+            "input": true,
+            "values": [
+              {
+                "label": "Transfer of Alleged Perpetrator",
+                "value": "transferOfAllegedPerpetrator"
+              },
+              {
+                "label": "Policy/Procedure Change",
+                "value": "policyProcedureChange"
+              },
+              {
+                "label": "Patient Treated by:",
+                "value": "patientTreatedBy"
+              },
+              {
+                "label": "Transfer of Alleged Victim",
+                "value": "transferOfAllegedVictim"
+              },
+              {
+                "label": "Training",
+                "value": "training"
+              },
+              {
+                "label": "Autopsy Scheduled:",
+                "value": "autopsyScheduled"
+              },
+              {
+                "label": "Interdisciplinary Team Review",
+                "value": "interdisciplinaryTeamReview"
+              },
+              {
+                "label": "Changes in Facility",
+                "value": "changesInFacility"
+              },
+              {
+                "label": "Other:",
+                "value": "other"
+              },
+              {
+                "label": "Further Investigation",
+                "value": "furtherInvestigation"
+              },
+              {
+                "label": "None/Closed no further action",
+                "value": "noneClosedNoFurtherAction"
+              },
+              {
+                "label": "Community Services Follow-up:",
+                "value": "communityServicesFollowUp"
+              }
+            ]
+          },
+          {
+            "type": "datagrid",
+            "key": "witnesses",
+            "label": "Witness Names / Titles",
+            "input": true,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "witnessName",
+                "label": "Witness Name",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "witnessTitle",
+                "label": "Title",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "textarea",
+            "key": "additionalComments",
+            "label": "Additional Comments:",
+            "input": true,
+            "rows": 3
+          },
+          {
+            "type": "textfield",
+            "key": "reportedBy",
+            "label": "Reported by:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "reportedByTitle",
+            "label": "Title:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "reportedByPhone",
+            "label": "Phone:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "forAdditionalDetails",
+            "label": "For additional details:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "forAdditionalDetailsTitle",
+            "label": "Title:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "forAdditionalDetailsPhone",
+            "label": "Phone:",
+            "input": true
+          },
+          {
+            "type": "textfield",
+            "key": "reportedToUIRCoor",
+            "label": "Reported to UIR Coor.:",
+            "input": true
+          },
+          {
+            "type": "datetime",
+            "key": "reportedToUIRCoorDate",
+            "label": "Date:",
+            "input": true,
+            "enableTime": false
+          },
+          {
+            "type": "textfield",
+            "key": "reportedToUIRCoorTime",
+            "label": "Time:",
+            "input": true
+          }
+        ]
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "key": "providerAgencyFacility",
+      "type": "textfield",
+      "label": "DDD – Provider/Agency/Facility",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "dateOfIncident",
+      "type": "datetime",
+      "label": "Date of Incident",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "timeOfIncident",
+      "type": "textfield",
+      "label": "Time of Incident",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "shift",
+      "type": "textfield",
+      "label": "Shift",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "addressCommunityOnly",
+      "type": "textfield",
+      "label": "Address (community only)",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "residenceType",
+      "type": "textfield",
+      "label": "Residence Type",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "vidNumber",
+      "type": "textfield",
+      "label": "VID#",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "region",
+      "type": "textfield",
+      "label": "Region",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "incidentCode",
+      "type": "textfield",
+      "label": "Incident Code",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "reportingCode",
+      "type": "radio",
+      "label": "Reporting Code: (check one)",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "incidentTypeCode",
+      "type": "textfield",
+      "label": "Incident Type Code:",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "incidentType",
+      "type": "textfield",
+      "label": "Incident Type:",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "locationOfIncident",
+      "type": "textfield",
+      "label": "Location of Incident:",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "description",
+      "type": "textarea",
+      "label": "Description:",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "roleTable",
+      "type": "datagrid",
+      "label": "Role Table",
+      "section": "INITIAL INCIDENT REPORT FORM",
+      "sourcePage": 1,
+      "confidence": 0.95,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "role",
+      "type": "textfield",
+      "label": "Role",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "nameLastFirst",
+      "type": "textfield",
+      "label": "Name (last, first)",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "status",
+      "type": "textfield",
+      "label": "Status",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "consumerIdOrStaffTitle",
+      "type": "textfield",
+      "label": "Consumer ID #/Staff Title",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "label": "Age",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "sex",
+      "type": "textfield",
+      "label": "Sex",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "injuryLevel",
+      "type": "textfield",
+      "label": "Injury Level",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "guardianshipStatus",
+      "type": "textfield",
+      "label": "Guardianship Status:",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "caseManager",
+      "type": "textfield",
+      "label": "Case Manager:",
+      "section": "Role Table",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "incidentStatus",
+      "type": "radio",
+      "label": "Incident Status: (check one)",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "dateFirstKnownToStaff",
+      "type": "datetime",
+      "label": "Date First Known to Staff:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "whoHasBeenNotified",
+      "type": "selectboxes",
+      "label": "Who Has Been Notified: (check all that apply)",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "notifiedPersons",
+      "type": "datagrid",
+      "label": "Name / Org/Relation / Date / Time",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.95,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "name",
+      "type": "textfield",
+      "label": "Name",
+      "section": "Name / Org/Relation / Date / Time",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "orgRelation",
+      "type": "textfield",
+      "label": "Org/Relation",
+      "section": "Name / Org/Relation / Date / Time",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "date",
+      "type": "datetime",
+      "label": "Date",
+      "section": "Name / Org/Relation / Date / Time",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "time",
+      "type": "textfield",
+      "label": "Time",
+      "section": "Name / Org/Relation / Date / Time",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "actionsTakenOrToBeTaken",
+      "type": "selectboxes",
+      "label": "Actions Taken or To Be Taken:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "witnesses",
+      "type": "datagrid",
+      "label": "Witness Names / Titles",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.95,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "witnessName",
+      "type": "textfield",
+      "label": "Witness Name",
+      "section": "Witness Names / Titles",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "witnessTitle",
+      "type": "textfield",
+      "label": "Title",
+      "section": "Witness Names / Titles",
+      "sourcePage": null,
+      "confidence": 0.5,
+      "notes": "Model did not report this field",
+      "flags": []
+    },
+    {
+      "key": "additionalComments",
+      "type": "textarea",
+      "label": "Additional Comments:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "reportedBy",
+      "type": "textfield",
+      "label": "Reported by:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "reportedByTitle",
+      "type": "textfield",
+      "label": "Title:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "reportedByPhone",
+      "type": "textfield",
+      "label": "Phone:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "forAdditionalDetails",
+      "type": "textfield",
+      "label": "For additional details:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "forAdditionalDetailsTitle",
+      "type": "textfield",
+      "label": "Title:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "forAdditionalDetailsPhone",
+      "type": "textfield",
+      "label": "Phone:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": [
+        "Duplicate label"
+      ]
+    },
+    {
+      "key": "reportedToUIRCoor",
+      "type": "textfield",
+      "label": "Reported to UIR Coor.:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "reportedToUIRCoorDate",
+      "type": "datetime",
+      "label": "Date:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    },
+    {
+      "key": "reportedToUIRCoorTime",
+      "type": "textfield",
+      "label": "Time:",
+      "section": "Incident Follow-up",
+      "sourcePage": 2,
+      "confidence": 0.98,
+      "notes": "",
+      "flags": []
+    }
+  ],
+  "autoRepairs": []
+}
