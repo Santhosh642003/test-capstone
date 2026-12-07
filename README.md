@@ -55,3 +55,6 @@ For the complete backend suite, install backend dependencies on Node 22 and run 
 The one-form replay benchmark used a **fictional sample**, not real-world test coverage (100% field recall, 94.7% field-type accuracy, 0% strict option accuracy for that one sample). Do not use these numbers as live-model accuracy claims.
 
 **Access and confidentiality:** The capstone repository is private. Provide graders authorized access, and confirm the sponsor permits any sharing of implementation or sample material.
+
+## Security follow-up
+The imported upstream source previously included a hard-coded third-party logging key. The current capstone patch replaces it with an environment variable, but **the exposed credential must be rotated by the authorized owner** and historical/public copies require review. Never use production credentials in a course demonstration.

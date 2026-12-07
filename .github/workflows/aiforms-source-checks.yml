@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check 25 JavaScript files for syntax errors
+      - name: Check AIForms JavaScript files for syntax errors
         shell: bash
         run: |
           set -euo pipefail
@@ -58,8 +58,14 @@ jobs:
             scripts/gen-prompt-doc.js
             scripts/smoke-model.js
             scripts/check-env.js
+            scripts/audit-option-replay.js
+            test/optionAudit.test.js
+            test/sourceHygiene.test.js
+            test/evaluationQuality.test.js
           )
           for file in "${files[@]}"; do node --check "$file"; done
           echo "PASS: ${#files[@]} syntax checks"
-      - name: Run 10 dependency-free unit tests
-        run: node --test test/checkEnv.test.js test/promptDoc.test.js
+      - name: Run isolated unit tests and audit captured replay
+        run: |
+          node --test test/checkEnv.test.js test/promptDoc.test.js test/optionAudit.test.js test/sourceHygiene.test.js
+          node scripts/audit-option-replay.js

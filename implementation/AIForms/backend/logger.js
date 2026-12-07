@@ -120,7 +120,10 @@ class NewRelicLogger {
 }
 
 // Initialize New Relic logger
-const newRelicLogger = new NewRelicLogger('3a031eb9c5105f61a40ed9e01a954a61FFFFNRAL');
+// Never embed ingestion/logging credentials in the repository. Disable external log transport unless configured.
+const newRelicLogger = process.env.NEW_RELIC_LICENSE_KEY
+  ? new NewRelicLogger(process.env.NEW_RELIC_LICENSE_KEY)
+  : { addLog: () => {}, flushLogs: async () => {} };
 
 
 let logger;

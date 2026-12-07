@@ -20,7 +20,10 @@ const levRatio = (a, b) => {
 const similarity = (a, b) => Math.max(jaccard(a, b), levRatio(a, b));
 const MATCH_THRESHOLD = 0.8;
 
-const optionLabels = (c) => (c.type === 'select' ? (c.data && c.data.values) || [] : c.values || []).map((v) => norm(v.label)).sort().join('|');
+// Compare the option's visible label AND stored value. Matching labels with a wrong stored value is not a correct Form.io conversion.
+const optionLabels = (c) => (c.type === 'select' ? (c.data && c.data.values) || [] : c.values || [])
+  .map((v) => JSON.stringify([norm(v.label), String(v.value ?? '')]))
+  .sort().join('|');
 const ratio = (num, den) => (den === 0 ? null : num / den);
 
 /**

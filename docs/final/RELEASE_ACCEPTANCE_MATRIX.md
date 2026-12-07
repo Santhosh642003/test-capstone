@@ -4,19 +4,25 @@ This matrix separates code presence, local simulation, previously observed test 
 
 | Area | Evidence | Status | Exit criteria |
 |---|---|---|---|
-| Source/branch lineage | Capstone PRs #1-7; working source branch `capstone/form-ingestion` | Verified source | Grader/sponsor can open authorized links |
+| Source/branch lineage | Capstone PRs #1–10; pinned working source imported under `implementation/AIForms/` via PR #9 | Verified source | Grader/sponsor can open authorized links |
 | PDF upload and prechecks | Backend source and stub tests | Implemented, mocked | Valid and invalid PDFs exercised through authorized API |
-| Model conversion and repair | Helper pipeline, prompt, smoke scripts, fixture | Implemented, limited eval | Real deployment call with result/schema logs and tokens |
+| Model conversion and repair | Helper pipeline, prompt, smoke scripts, fixture | Implemented, limited eval | Historical team report records 18 real model calls, all structurally valid; repeat live run and score representative gold set |
 | Human review/builder | `frontend/DEMO.md`; React UI source | Demo documented | Live click-through recorded, including correction and publish |
 | Form publishing | Backend handler and SQL schema | Mock coverage | Transaction persists on approved dev DB |
 | Pack publishing/version increment | Handler and mock tests | Mock coverage | Database-backed v1/v2 with historical data retained |
 | Subscriptions and synchronization | Pack backend, preview and tests | Mock / localStorage demo | Authenticated organization scope, propagate updates correctly |
-| Regression stability | Sprint 4: 24/24 pass; Sprint 5: 24 pass, 2 cancelled | Historical evidence, unresolved cancellation | Rerun full current suite with 0 failure/cancel and retained logs |
+| Regression stability | Sprint 4: 24/24 pass; Sprint 5: 24 pass, 2 cancelled; new fast CI and isolated evaluation tests added | Historical evidence, unresolved cancellation | Rerun full current suite with 0 failure/cancel and retained logs |
 | Source syntax | 25 targeted JS files, Node 22.16.0 | **25/25 passed** | Does not replace runtime tests |
 | Replay evaluation | 1 fictional two-page fixture; 100% recall, 94.7% type acc, 0% option acc, 1/1 valid | Replay only | Representative approved gold set and actual model runs |
-| Cost and review time | No verified production measures | Unverified | Measured latency, tokens, cost and human-review time |
+| Cost and review time | Historical real-model latency and tokens/page were recorded; no verified price per form or human review time | Unverified | Measured latency, tokens, cost and human-review time |
 | Deployment and security | Dev bypass protections documented; SQL/auth checks in code | Not production accepted | Sponsor security approval, real identity, DB/Blob, audit |
 | Final demo | `docs/final/DEMO_RUNBOOK.md`; slide narrative | Prepared | Record <=5-min demo and check instructor access |
+
+## Historical live-model evidence and updated CI
+
+The teammate's October 30, 2026 report records 18 genuine Azure GPT-4.1 calls over 4 forms, including 3 public state forms. All outputs passed Form.io subset validation; no representative real-PDF accuracy score exists. See [historical evidence](HISTORICAL_LIVE_MODEL_FINDINGS.md). The retained fictional replay has five missing options and two incorrect stored values, discovered by the new [choice audit](OPTION_EXTRACTION_FINDINGS.md). Updated CI runs the full backend suite, frontend demo build, focused scoring tests, and a headless screenshot job, each independently reported.
+
+**Security:** A literal New Relic credential was removed from the capstone copy; the owner must rotate the exposed credential and remediate historical/public copies. The current patch does not erase secrets from Git history.
 
 ## Immediate acceptance runbook
 1. Verify Node 22 and dependency installation in the working repository.
@@ -27,7 +33,8 @@ This matrix separates code presence, local simulation, previously observed test 
 6. Link those logs/screenshots to the workbook; do not infer acceptance from source presence.
 
 ## Source locations
-- Working code: https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
+- Imported working code: https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
+- Original upstream: https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
 - [Local runner](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/RUN_LOCAL.md)
 - [Demo](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/frontend/DEMO.md)
 - [Backend contracts](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/backend/FORM_INGESTION.md)

@@ -1,0 +1,112 @@
+name: AIForms Full Release Verification
+on:
+  push:
+    branches: [main, shivangi/final-quality-gates]
+    paths:
+      - 'implementation/AIForms/**'
+      - '.github/workflows/aiforms-full-verification.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'implementation/AIForms/**'
+      - '.github/workflows/aiforms-full-verification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-regression:
+    name: Backend dependency install and full test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: implementation/AIForms/backend
+    env:
+      FW_LOGGING_METHOD: console
+      FW_ENV: test
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: implementation/AIForms/backend/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Test all backend suites
+        run: npm test
+      - name: Verify evaluation metrics on adversarial fixtures
+        run: node --test test/evaluationQuality.test.js
+
+  frontend-demo-build:
+    name: Build React demo without sponsor credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: implementation/AIForms/frontend
+    env:
+      CI: 'false'
+      REACT_APP_DEMO: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: implementation/AIForms/frontend/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Build student demo mode
+        run: npm run build:demo
+      - name: Browser proof-of-life screenshot (headless Chrome)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 3000 --directory build > /tmp/aiforms-demo-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ -o /dev/null
+          chrome=$(command -v google-chrome || command -v chromium || true)
+          if [[ -z "$chrome" ]]; then echo "No Chrome installed on runner"; exit 1; fi
+          "$chrome" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars \
+            --window-size=1440,900 --virtual-time-budget=8000 \
+            --screenshot="$PWD/demo-proof-of-life.png" http://127.0.0.1:3000/ \
+            > /tmp/aiforms-chrome.log 2>&1
+          test -s demo-proof-of-life.png
+          file demo-proof-of-life.png
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: aiforms-demo-build-and-screenshot
+          path: |
+            implementation/AIForms/frontend/build/
+            implementation/AIForms/frontend/demo-proof-of-life.png
+          retention-days: 7
+
+  evaluation-contract:
+    name: Evaluation metric contract tests (isolated AJV)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: implementation/AIForms/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install only the evaluation schema validator
+        run: npm install --prefix /tmp/aiforms-eval-deps --no-save --ignore-scripts --no-audit --no-fund ajv@8.17.1
+      - name: Verify adversarial scoring and captured option audit
+        env:
+          NODE_PATH: /tmp/aiforms-eval-deps/node_modules
+        run: node --test test/evaluationQuality.test.js test/optionAudit.test.js

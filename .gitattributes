@@ -1,0 +1,13 @@
+# Keep non-text artifacts byte-for-byte when contributors use different platforms.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
