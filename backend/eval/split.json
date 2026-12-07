@@ -1,0 +1,5 @@
+{
+  "note": "Tuning forms are the ones the prompt is iterated on. Holdout forms are every OTHER form that has both a PDF in eval/pdfs and a gold file in eval/gold; they are scored but never used to tune the prompt. Run: npm run eval:forms -- --set tuning|holdout|all",
+  "tuning": ["h1700-3", "51041", "A7UIR"],
+  "holdout": "*"
+}
