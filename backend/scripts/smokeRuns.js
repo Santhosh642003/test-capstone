@@ -57,4 +57,16 @@ const compareRuns = (runs) => {
 // Same rule the single-run summary uses for "fields needing review".
 const isFlagged = (f) => !!(f.flags.length || (f.confidence !== null && f.confidence < 0.85) || f.notes);
 
-module.exports = { norm, labelMap, jaccard, compareRuns, isFlagged };
+// Counts of the deterministic PDF-text checks for one result (null = the PDF's text layer could not be read, so they did not run).
+const checkCounts = (res) => {
+  const c = res.checks;
+  return {
+    inventedOptions: c ? c.optionsNotFound.length : null,
+    labelsNotFound: c ? c.fieldLabelsNotFound.length : null,
+    repeatedLabels: c ? c.repeatedLabels.reduce((n, r) => n + r.count, 0) : null,
+    droppedBlocks: c ? c.droppedBlocks.length : null,
+    skippedRegions: (res.skippedRegions || []).length,
+  };
+};
+
+module.exports = { norm, labelMap, jaccard, compareRuns, isFlagged, checkCounts };

@@ -5,6 +5,7 @@
 //   npm run eval:forms -- --replay     no network: replays eval/replay/<name>.json (a saved model reply) -- checks the
 //                                      harness itself; the scores say nothing about model quality
 //   npm run eval:forms -- --only name  one PDF
+//   npm run eval:forms -- --prompt ff-0.1.0   an earlier prompt version (results go to eval/results/<that version>.md, so each version's results stay recoverable)
 //
 // Commit eval/results/ together with the prompt version it was produced with. No secrets are ever written to it.
 process.env.FW_LOGGING_METHOD = 'console'; // never upload/delete anything in the log container from an eval run
@@ -18,6 +19,7 @@ const ROOT = path.join(__dirname, '..', 'eval');
 const args = process.argv.slice(2);
 const replay = args.includes('--replay');
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const promptArg = args.includes('--prompt') ? args[args.indexOf('--prompt') + 1] : null;
 const SAMPLE_NAME = 'sample-isp-intake'; // the fictional demo form shipped with the repo
 
 const pct = (v) => (v === null || v === undefined ? 'n/a' : `${(v * 100).toFixed(1)}%`);
@@ -26,6 +28,9 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return 'n/a'
 
 (async () => {
   const fi = require('../helpers/formIngestion');
+
+  const promptVersion = promptArg || fi.PROMPT_VERSION;
+  try { fi.getPrompts(promptVersion); } catch (e) { console.log(`NOT RUN: ${e.message}`); process.exit(2); }
   
   const apiKey = process.env.FOUNDRY_API_KEY;
   const baseUrl = process.env.FOUNDRY_URL;
@@ -53,7 +58,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return 'n/a'
     if (!fs.existsSync(goldFile)) { console.log(`skip ${name}: no gold file`); continue; }
     const gold = JSON.parse(fs.readFileSync(goldFile, 'utf8'));
     try {
-      const r = await fi.runIngestion(fs.readFileSync(path.join(ROOT, 'pdfs', `${name}.pdf`)), { filename: `${name}.pdf`, model: deployment, callModel: makeCaller(name) });
+      const r = await fi.runIngestion(fs.readFileSync(path.join(ROOT, 'pdfs', `${name}.pdf`)), { filename: `${name}.pdf`, model: deployment, promptVersion, callModel: makeCaller(name) });
       const s = scoreForm(r.definition, gold);
       rows.push({ name, pages: r.usage.pages, ...s, valid: s.structurallyValid && r.problems.length === 0, tokens: r.usage.promptTokens + r.usage.completionTokens, seconds: r.usage.seconds });
     } catch (e) {
@@ -68,7 +73,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return 'n/a'
     ? 'The gold set is a SINGLE FICTIONAL form (`sample-isp-intake`, written for the demo, not an official state form). These numbers show the pipeline and harness work end to end; they are NOT a claim about accuracy on real state forms.'
     : `The gold set has ${rows.length} form(s) (see eval/gold). Treat the numbers as indicative only until it covers real forms from several agencies.`;
   const lines = [
-    `# Form ingestion eval — prompt ${fi.PROMPT_VERSION}${replay ? ' (REPLAY: harness check only, not a model result)' : ''}`,
+    `# Form ingestion eval — prompt ${promptVersion}${replay ? ' (REPLAY: harness check only, not a model result)' : ''}`,
     '',
     `- **Date:** ${new Date().toISOString().slice(0, 10)}`,
     `- **Deployment (model):** ${deployment}${replay ? '' : ` at ${hostOf(baseUrl)}`}`,
@@ -92,7 +97,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return 'n/a'
   const out = lines.join('\n');
   console.log(out);
   fs.mkdirSync(path.join(ROOT, 'results'), { recursive: true });
-  const file = path.join(ROOT, 'results', `${fi.PROMPT_VERSION}${replay ? '-replay' : ''}.md`);
+  const file = path.join(ROOT, 'results', `${promptVersion}${replay ? '-replay' : ''}.md`);
   fs.writeFileSync(file, `${out}\n`);
   console.log(`\nwrote ${path.relative(process.cwd(), file)}`);
   process.exit(rows.length > 0 && ok.length === rows.length ? 0 : 1);
