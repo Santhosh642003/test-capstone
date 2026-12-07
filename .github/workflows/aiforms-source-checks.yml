@@ -1,0 +1,65 @@
+name: AIForms Source Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'implementation/AIForms/**'
+      - '.github/workflows/aiforms-source-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'implementation/AIForms/**'
+      - '.github/workflows/aiforms-source-checks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-isolated-tests:
+    name: Source syntax and isolated unit checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: implementation/AIForms/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check 25 JavaScript files for syntax errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(
+            helpers/form_import.js
+            helpers/formioSubset.js
+            helpers/formImportJobs.js
+            helpers/formIngestion.js
+            helpers/formIngestionPrompts.js
+            helpers/form_packs.js
+            helpers/forms.js
+            test/formIngestion.test.js
+            test/devAuthBypass.test.js
+            test/promptDoc.test.js
+            test/smokeRuns.test.js
+            test/foundryCaller.test.js
+            test/formHandlers.test.js
+            test/checkEnv.test.js
+            test/smokeOut.test.js
+            scripts/eval-form-ingestion.js
+            scripts/serve-import.js
+            scripts/e2e-import.js
+            scripts/start-docker.js
+            scripts/docker-prod-deploy.js
+            scripts/evalMetrics.js
+            scripts/smokeRuns.js
+            scripts/gen-prompt-doc.js
+            scripts/smoke-model.js
+            scripts/check-env.js
+          )
+          for file in "${files[@]}"; do node --check "$file"; done
+          echo "PASS: ${#files[@]} syntax checks"
+      - name: Run 10 dependency-free unit tests
+        run: node --test test/checkEnv.test.js test/promptDoc.test.js
