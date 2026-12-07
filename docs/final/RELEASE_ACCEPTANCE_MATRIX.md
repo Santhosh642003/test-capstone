@@ -1,0 +1,34 @@
+# Release and acceptance matrix | Sprint 6
+
+This matrix separates code presence, local simulation, previously observed test evidence, and real integration acceptance. No category is automatically promoted to “passed” because its implementation exists.
+
+| Area | Evidence | Status | Exit criteria |
+|---|---|---|---|
+| Source/branch lineage | Capstone PRs #1-7; working source branch `capstone/form-ingestion` | Verified source | Grader/sponsor can open authorized links |
+| PDF upload and prechecks | Backend source and stub tests | Implemented, mocked | Valid and invalid PDFs exercised through authorized API |
+| Model conversion and repair | Helper pipeline, prompt, smoke scripts, fixture | Implemented, limited eval | Real deployment call with result/schema logs and tokens |
+| Human review/builder | `frontend/DEMO.md`; React UI source | Demo documented | Live click-through recorded, including correction and publish |
+| Form publishing | Backend handler and SQL schema | Mock coverage | Transaction persists on approved dev DB |
+| Pack publishing/version increment | Handler and mock tests | Mock coverage | Database-backed v1/v2 with historical data retained |
+| Subscriptions and synchronization | Pack backend, preview and tests | Mock / localStorage demo | Authenticated organization scope, propagate updates correctly |
+| Regression stability | Sprint 4: 24/24 pass; Sprint 5: 24 pass, 2 cancelled | Historical evidence, unresolved cancellation | Rerun full current suite with 0 failure/cancel and retained logs |
+| Source syntax | 25 targeted JS files, Node 22.16.0 | **25/25 passed** | Does not replace runtime tests |
+| Replay evaluation | 1 fictional two-page fixture; 100% recall, 94.7% type acc, 0% option acc, 1/1 valid | Replay only | Representative approved gold set and actual model runs |
+| Cost and review time | No verified production measures | Unverified | Measured latency, tokens, cost and human-review time |
+| Deployment and security | Dev bypass protections documented; SQL/auth checks in code | Not production accepted | Sponsor security approval, real identity, DB/Blob, audit |
+| Final demo | `docs/final/DEMO_RUNBOOK.md`; slide narrative | Prepared | Record <=5-min demo and check instructor access |
+
+## Immediate acceptance runbook
+1. Verify Node 22 and dependency installation in the working repository.
+2. Run `cd backend && npm test`; save complete raw log and exit code.
+3. Run `cd frontend && npm run start:demo`; record review, builder, publish, pack version and subscription preview.
+4. For approved **dev-only** credentials run `npm run check:env`, `npm run smoke:model`, `npm run eval:forms`, `npm run e2e:import`.
+5. Validate database migrations and role boundaries with the sponsor before marking production acceptance.
+6. Link those logs/screenshots to the workbook; do not infer acceptance from source presence.
+
+## Source locations
+- Working code: https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
+- [Local runner](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/RUN_LOCAL.md)
+- [Demo](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/frontend/DEMO.md)
+- [Backend contracts](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/backend/FORM_INGESTION.md)
+- [Replay evaluation](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/backend/eval/results/ff-0.1.0-replay.md)
