@@ -1,5 +1,6 @@
 # AIForms working-code snapshot
-- Source: https://github.com/Santhosh642003/test-capstone
+- Original source attribution: Santhosh's team implementation, imported from branch `capstone/form-ingestion` via capstone PR #9.
+- Current source location: https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
 - Source branch: capstone/form-ingestion
 - Source commit: 8ddb05b62401afd38ee0ff4a91e521e450dbe46e
 - Destination: implementation/AIForms/

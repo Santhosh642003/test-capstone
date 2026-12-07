@@ -1,8 +1,8 @@
 # Final Sprint 6 | Five-minute software demonstration
 
-**Source:** https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion  
-**Primary entry point:** `frontend/DEMO.md` and `RUN_LOCAL.md` in the working repository.  
-**Setup:** Node 22; in `frontend/`, run `npm install --legacy-peer-deps` and `npm run start:demo`; open http://localhost:3000. Requires a browser and internet for Form.io CDN styling. The UI is the visual proof of life.
+**Source:** https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms  
+**Primary entry point:** `implementation/AIForms/frontend/DEMO.md` and `implementation/AIForms/RUN_LOCAL.md` in this capstone repository.  
+**Setup:** Node 22; in `implementation/AIForms/frontend/`, run `npm install --legacy-peer-deps` and `npm run start:demo`; open http://localhost:3000. Requires a browser and internet for Form.io CDN styling. The UI is the visual proof of life.
 
 ## Presenter script and timings
 | Time | Screen / action | Suggested narration |
@@ -31,5 +31,5 @@
 ## Instructor evidence checklist
 - Screen recording (5 min or less), link with accessible permissions.
 - Working source branch and exact commit SHA.
-- Source/evaluation evidence: `backend/eval/results/ff-0.1.0-replay.md`.
+- Source/evaluation evidence: `implementation/AIForms/backend/eval/results/ff-0.1.0-replay.md`.
 - Final Sprint 6 workbook and technical report.

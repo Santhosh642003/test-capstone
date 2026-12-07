@@ -21,7 +21,7 @@ In pure demo mode, model results are simulated or saved/replayed and form/pack s
 - Backend: Import job API, PDF text-layer and page-count prechecks, chunked model requests, deterministic schema repair and validation, form publishing and pack handlers.
 - Data design: SQL Server migration for form packs, pack versions, subscriptions and provenance; migration not evidenced as executed on a sponsor database.
 - Evaluation: an executable harness and one fictional gold/replay fixture. A captured model response also supports demo replay, but is not the same as a verified production benchmark.
-- Code: https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
+- Code (in this capstone repository): https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
 - Capstone evidence: https://github.com/shivangisrivastava013/fieldworker-capstone
 
 ## Sprint progression

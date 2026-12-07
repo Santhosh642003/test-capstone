@@ -34,8 +34,8 @@ The teammate's October 30, 2026 report records 18 genuine Azure GPT-4.1 calls ov
 
 ## Source locations
 - Imported working code: https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
-- Original upstream: https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
-- [Local runner](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/RUN_LOCAL.md)
-- [Demo](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/frontend/DEMO.md)
-- [Backend contracts](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/backend/FORM_INGESTION.md)
-- [Replay evaluation](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion/backend/eval/results/ff-0.1.0-replay.md)
+- Source provenance and original contributor attribution: [implementation/SOURCE_PROVENANCE.md](https://github.com/shivangisrivastava013/fieldworker-capstone/blob/main/implementation/SOURCE_PROVENANCE.md)
+- [Local runner](https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms/RUN_LOCAL.md)
+- [Demo](https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms/frontend/DEMO.md)
+- [Backend contracts](https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms/backend/FORM_INGESTION.md)
+- [Replay evaluation](https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms/backend/eval/results/ff-0.1.0-replay.md)

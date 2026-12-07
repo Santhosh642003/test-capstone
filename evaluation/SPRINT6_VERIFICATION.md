@@ -1,7 +1,7 @@
 # Sprint 6 verification record
 
 **Date:** 2026-12-06  
-**Basis:** downloaded working-source ZIP `test-capstone-capstone-form-ingestion.zip` and GitHub branch `Santhosh642003/test-capstone:capstone/form-ingestion`. Node v22.16.0.
+**Basis:** downloaded working-source ZIP `test-capstone-capstone-form-ingestion.zip` and the source snapshot at original branch `capstone/form-ingestion`, now imported into this repository. Node v22.16.0.
 
 ## Performed in this final sprint audit
 - Inspected both repository trees, capstone PR history and working-source documentation.
@@ -34,6 +34,6 @@ The replay cannot establish accuracy, real model latency, or cost on state forms
 Clean current test run, actual browser walkthrough, deployment credentials, SQL/Blob integration, authenticated role checks, complete customer-app integration, production security review, real-world form gold set, latency/cost/reviewer time, and recorded demo video.
 
 ## References
-- https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
+- https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
 - https://github.com/shivangisrivastava013/fieldworker-capstone/pull/6
 - https://github.com/shivangisrivastava013/fieldworker-capstone/pull/7

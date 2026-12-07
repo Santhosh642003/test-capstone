@@ -18,7 +18,7 @@ A source-backed prototype for converting PDF forms into reviewable Form.io draft
 - [Backend integration instructions](implementation/AIForms/backend/FORM_INGESTION.md).
 - [Source revision and attribution](implementation/SOURCE_PROVENANCE.md).
 
-The source snapshot was copied from [Santhosh642003/test-capstone, `capstone/form-ingestion`](https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion), pinned to commit `8ddb05b62401afd38ee0ff4a91e521e450dbe46e`, through merged [PR #9](https://github.com/shivangisrivastava013/fieldworker-capstone/pull/9). Existing sprint snapshots remain in `src/`. The imported source omits unrelated `backend/files/` documents/logs and does not contain generated `node_modules` or local secrets.
+The working-code snapshot retains attribution to Santhosh's original development work in the [source provenance record](implementation/SOURCE_PROVENANCE.md). It is pinned to source commit `8ddb05b62401afd38ee0ff4a91e521e450dbe46e`, through merged [PR #9](https://github.com/shivangisrivastava013/fieldworker-capstone/pull/9). Existing sprint snapshots remain in `src/`. The imported source omits unrelated `backend/files/` documents/logs and does not contain generated `node_modules` or local secrets.
 
 ### Quick demo
 

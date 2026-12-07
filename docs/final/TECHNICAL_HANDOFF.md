@@ -2,10 +2,10 @@
 
 ## Ownership and boundaries
 - Capstone evidence repository: `shivangisrivastava013/fieldworker-capstone` (private).
-- Implemented code repository: `Santhosh642003/test-capstone`, branch `capstone/form-ingestion` (public source, confirm sponsor sharing rights).
+- Working implementation: `implementation/AIForms/` in this private capstone repository. Source attribution is recorded in `implementation/SOURCE_PROVENANCE.md`.
 - Sprint roles: Santhosh (backend/pack synchronization), Ashwitha (frontend/QA), Shivangi (research, evaluation, verification, documentation and delivery). Attribution is a project workstream summary, not an inferred time log.
 
-## Working repository layout
+## Working implementation layout (under `implementation/AIForms/`)
 ```
 backend/
   helpers/formIngestion*.js   # ingestion, prompts, repair/validation
@@ -22,10 +22,8 @@ RUN_LOCAL.md
 
 ## Demo setup (Windows PowerShell)
 ```powershell
-git clone https://github.com/Santhosh642003/test-capstone.git
-cd test-capstone
-git switch capstone/form-ingestion
-cd frontend
+git clone https://github.com/shivangisrivastava013/fieldworker-capstone.git
+cd fieldworker-capstone/implementation/AIForms/frontend
 npm install --legacy-peer-deps
 npm run start:demo
 ```

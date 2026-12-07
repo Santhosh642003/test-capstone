@@ -1,6 +1,6 @@
 # Sprint 6 Fresh Test Execution and Release Gate
 
-Date: 2026-12-06 (EST). Source audited: `Santhosh642003/test-capstone`, default branch `capstone/form-ingestion`, source snapshot commit `8ddb05b62401afd38ee0ff4a91e521e450dbe46e`.
+Date: 2026-12-06 (EST). Source audited: the source snapshot imported into the capstone repository (original development branch `capstone/form-ingestion`), source snapshot commit `8ddb05b62401afd38ee0ff4a91e521e450dbe46e`.
 
 ## Executed checks
 
@@ -26,5 +26,5 @@ Date: 2026-12-06 (EST). Source audited: `Santhosh642003/test-capstone`, default 
 In a project-authorized environment (Node 22), install dependencies using the repository lockfile and regular network package access. Run `npm test` under `backend/`, capture the full exit code/log, run `frontend/` demo mode and record the five-minute walkthrough. Validate Azure/SQL integration only with sponsor-approved credentials and dev resources. Update this log with actual measured results, not estimated results.
 
 Source repositories:
-- https://github.com/Santhosh642003/test-capstone/tree/capstone/form-ingestion
+- https://github.com/shivangisrivastava013/fieldworker-capstone/tree/main/implementation/AIForms
 - https://github.com/shivangisrivastava013/fieldworker-capstone
