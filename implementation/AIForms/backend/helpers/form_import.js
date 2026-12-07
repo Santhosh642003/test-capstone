@@ -77,6 +77,7 @@ exports.requireMisAdmin = (req, res, next) => {
 const statusFor = { EMPTY: 400, NOT_PDF: 415, TOO_LARGE: 413, TOO_MANY_PAGES: 422, FILLED_FORM: 422, NO_TEXT_LAYER: 422, UNREADABLE: 422 };
 
 const runJob = async (jobId, buffer, filename) => {
+  const startedAt = Date.now();
   const log = (m) => logger.info(m);
   try {
     const result = await ingestion.runIngestion(buffer, {
@@ -87,12 +88,20 @@ const runJob = async (jobId, buffer, filename) => {
       onStage: (stage, progress) => jobs.updateJob(jobId, { stage, progress }),
     });
     // Token usage and timing only; never the PDF or the model output.
-    logger.info({ jobId, promptVersion: result.usage.promptVersion, model: result.usage.model, pages: result.usage.pages, tokens: result.usage.promptTokens + result.usage.completionTokens, seconds: result.usage.seconds, problems: result.problems.length }, 'form ingestion finished');
+    logger.info({
+      event: 'aiforms_ingestion_metrics', jobId, success: true, latencyMs: Date.now() - startedAt,
+      promptTokens: result.usage.promptTokens, completionTokens: result.usage.completionTokens,
+      promptVersion: result.usage.promptVersion, model: result.usage.model, pages: result.usage.pages,
+      problems: result.problems.length
+    }, 'form ingestion finished');
     jobs.updateJob(jobId, { status: 'done', progress: 100, result: { definition: result.definition, fields: result.fields, problems: result.problems, usage: result.usage } });
   } catch (err) {
     logger.error({ err, jobId }, 'form ingestion failed');
     const info = ingestion.describeFoundryError(err);
-    logger.error({ jobId, status: info.status, errorClass: info.errorClass }, 'form ingestion model/pipeline error class');
+    logger.error({
+      event: 'aiforms_ingestion_metrics', jobId, success: false, latencyMs: Date.now() - startedAt,
+      promptTokens: 0, completionTokens: 0, errorClass: info.errorClass, status: info.status,
+    }, 'form ingestion model/pipeline error class');
     let message;
     if (err instanceof FoundryRateLimitError) message = 'The AI service is busy. Please try again in a minute.';
     else if (err.code && statusFor[err.code]) message = err.message;
@@ -135,7 +144,7 @@ exports.postImport = async (req, res) => {
 // GET /task_form/import/:jobId
 exports.getImportJob = (req, res) => {
   const job = jobs.getJob(req.params.jobId);
-  if (!job || Number(job.employeeId) !== Number(req.callerIdentity.employeeId)) return res.status(404).json({ message: 'Job not found.' });
+  if (!job || !req.callerIdentity || Number(job.employeeId) !== Number(req.callerIdentity.employeeId) || Number(job.companyId) !== Number(req.callerIdentity.companyId)) return res.status(404).json({ message: 'Job not found.' });
   return res.json(jobs.publicView(job));
 };
 

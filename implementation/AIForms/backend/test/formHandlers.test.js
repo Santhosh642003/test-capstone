@@ -65,6 +65,12 @@ test('import: upload returns a jobId, the job runs in the background, the owner 
   assert.strictEqual(mine.body.status, 'done');
   const theirs = mkRes(); imp.getImportJob({ params: { jobId }, callerIdentity: { companyId: 2000, employeeId: 8 } }, theirs);
   assert.strictEqual(theirs.code, 404, 'another employee cannot read the job');
+  const foreignCompany = mkRes();
+  imp.getImportJob({ params: { jobId }, callerIdentity: { companyId: 999, employeeId: 7 } }, foreignCompany);
+  assert.strictEqual(foreignCompany.code, 404, 'same employee number in another company cannot read the job');
+  const missingIdentity = mkRes();
+  imp.getImportJob({ params: { jobId } }, missingIdentity);
+  assert.strictEqual(missingIdentity.code, 404, 'missing identity cannot read an import job');
 });
 
 test('import: unsupported uploads are refused before any job or model call', async () => {
@@ -190,3 +196,21 @@ test('packs: publishing v2 requires change notes, bumps the version and syncs su
 });
 
 test('subset.validate still accepts the gold form after all stubs', () => assert.deepStrictEqual(subset.validate(GOLD), []));
+
+
+test('publish: duplicate stored options are rejected before a database transaction', async () => {
+  log.length = 0;
+  const draft = publishBody();
+  draft.definition = {
+    display: 'form',
+    components: [{ type: 'selectboxes', key: 'support', label: 'Support Needs', input: true, values: [
+      { label: 'Mobility assistance', value: 'same' },
+      { label: 'Personal care', value: 'same' },
+    ] }],
+  };
+  const response = mkRes();
+  await imp.postPublish({ body: draft, callerIdentity: admin }, response);
+  assert.strictEqual(response.code, 422);
+  assert.ok(response.body.problems.some((p) => /duplicate option value/.test(p)));
+  assert.strictEqual(log.length, 0, 'invalid form must not begin a database transaction');
+});

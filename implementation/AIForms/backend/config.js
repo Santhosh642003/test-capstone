@@ -41,8 +41,8 @@ var EVV_API_CLIENT_ID =
     : '4ea6f186-2780-4266-8355-8290347461e6';
 var EVV_API_CLIENT_SECRET =
   env === 'prod'
-    ? '9d4abbe3-9cf1-47c3-9adc-86d363789f29'
-    : 'cb968cf4-adf7-4807-9b56-31e9e1fd835f';
+    ? process.env.EVV_API_CLIENT_SECRET_PROD
+    : process.env.EVV_API_CLIENT_SECRET_DEV;
 
 var AZ_EVV_API_BASE_URL =
   env === 'prod'

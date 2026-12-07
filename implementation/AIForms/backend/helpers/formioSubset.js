@@ -126,6 +126,27 @@ const validate = (form) => {
     if (c.key) { if (seen.has(c.key)) errors.push(`Duplicate key "${c.key}"`); seen.add(c.key); }
     if (OPTION_TYPES.has(c.type) && !(Array.isArray(c.values) && c.values.length)) errors.push(`"${c.key}" (${c.type}) has no options`);
     if (c.type === 'select' && !(c.data && Array.isArray(c.data.values) && c.data.values.length)) errors.push(`"${c.key}" (select) has no options`);
+    if (OPTION_TYPES.has(c.type) || c.type === 'select') {
+      // Duplicate labels confuse reviewers; duplicate stored values make distinct choices indistinguishable in submissions.
+      const options = c.type === 'select' ? (c.data && c.data.values) : c.values;
+      if (Array.isArray(options)) {
+        const labels = new Set();
+        const values = new Set();
+        for (const option of options) {
+          if (!option || typeof option !== 'object') continue; // schema errors are reported separately
+          const label = String(option.label || '').trim().toLowerCase();
+          const value = option.value == null ? '' : String(option.value).trim();
+          if (label) {
+            if (labels.has(label)) errors.push(`"${c.key}" contains a duplicate option label: "${option.label}"`);
+            labels.add(label);
+          }
+          if (value) {
+            if (values.has(value)) errors.push(`"${c.key}" contains a duplicate option value: "${value}"`);
+            values.add(value);
+          }
+        }
+      }
+    }
     if (c.type === 'datagrid' && !(Array.isArray(c.components) && c.components.length)) errors.push(`"${c.key}" (datagrid) has no columns`);
   });
   return [...new Set(errors)];
@@ -138,6 +159,14 @@ const heuristicFlags = (c, allFields = []) => {
   if (label.length < 3) flags.push('Very short label');
   if (OPTION_TYPES.has(c.type) && Array.isArray(c.values) && c.values.length < 2) flags.push('Choice field with a single option');
   if (c.type === 'select' && ((c.data && c.data.values) || []).length < 2) flags.push('Dropdown with fewer than two options');
+  // Non-blocking review signal. Short stored values can be legitimate, but can also reveal truncated
+  // option mappings (e.g., a long choice label mapped to a single-letter value).
+  if (OPTION_TYPES.has(c.type) || c.type === 'select') {
+    const options = c.type === 'select' ? (c.data && c.data.values) || [] : c.values || [];
+    if (options.some((o) => String(o?.label || '').trim().length >= 12 && String(o?.value ?? '').trim().length === 1)) {
+      flags.push('Choice uses a one-character stored value; verify the mapping');
+    }
+  }
   if (label && allFields.filter((f) => String(f.label || '').trim().toLowerCase() === label.toLowerCase() && f.type !== 'signature').length > 1 && c.type !== 'datetime') {
     flags.push('Duplicate label');
   }

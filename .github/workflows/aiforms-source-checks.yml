@@ -61,11 +61,13 @@ jobs:
             scripts/audit-option-replay.js
             test/optionAudit.test.js
             test/sourceHygiene.test.js
+            scripts/ingestion-metrics.js
+            test/ingestionMetrics.test.js
             test/evaluationQuality.test.js
           )
           for file in "${files[@]}"; do node --check "$file"; done
           echo "PASS: ${#files[@]} syntax checks"
       - name: Run isolated unit tests and audit captured replay
         run: |
-          node --test test/checkEnv.test.js test/promptDoc.test.js test/optionAudit.test.js test/sourceHygiene.test.js
+          node --test test/checkEnv.test.js test/promptDoc.test.js test/optionAudit.test.js test/sourceHygiene.test.js test/ingestionMetrics.test.js
           node scripts/audit-option-replay.js

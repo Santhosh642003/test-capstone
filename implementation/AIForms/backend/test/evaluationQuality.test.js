@@ -93,3 +93,19 @@ test('an incorrect stored option value fails option accuracy even if labels matc
   assert.equal(s.recall, 1);
   assert.ok(s.optionAccuracy < 1, 'the option value is part of the form semantics');
 });
+
+
+test('duplicate stored option values fail structural validity even if every label matches', () => {
+  const generated = clone();
+  const choice = findField(generated, (c) => Array.isArray(c.values) && c.values.length >= 2);
+  choice.values[1].value = choice.values[0].value;
+  const scored = scoreForm(generated, gold);
+  assert.equal(scored.structurallyValid, false);
+});
+
+test('abbreviated stored choice values are flagged for human inspection', () => {
+  const { heuristicFlags } = require('../helpers/formioSubset');
+  const field = { type: 'radio', key: 'needs', label: 'Support Needs',
+    values: [{label: 'Mobility assistance', value: 'm'}, {label:'Personal care',value:'personalCare'}] };
+  assert.ok(heuristicFlags(field, [field]).some((f) => /one-character stored value/.test(f)));
+});

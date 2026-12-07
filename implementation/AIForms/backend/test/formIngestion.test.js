@@ -215,3 +215,27 @@ test('manifest: inheritance also works end to end through runIngestion', async (
   assert.strictEqual(medication.sourcePage, 2); assert.strictEqual(medication.confidence, 0.85); assert.strictEqual(medication.notes, '');
   assert.ok(!r.fields.some((f) => /did not report/.test(f.notes)), 'nothing should be reported as missing');
 });
+
+
+test('option integrity: duplicate labels or stored values cannot be published', () => {
+  const mk = (values) => ({ display: 'form', components: [{ type: 'radio', key: 'response', label: 'Response', input: true, values }] });
+  const valid = mk([{ label: 'Yes', value: 'yes' }, { label: 'No', value: 'no' }]);
+  assert.deepStrictEqual(subset.validate(valid), []);
+  const duplicateValue = mk([{ label: 'Yes', value: 'same' }, { label: 'No', value: 'same' }]);
+  assert.ok(subset.validate(duplicateValue).some((e) => /duplicate option value/.test(e)));
+  const duplicateLabel = mk([{ label: 'Yes', value: 'yes' }, { label: ' YES ', value: 'yesAgain' }]);
+  assert.ok(subset.validate(duplicateLabel).some((e) => /duplicate option label/.test(e)));
+  const select = { display: 'form', components: [{ type: 'select', key: 'choice', label: 'Choice', input: true, data: { values: [{ label: 'Alpha', value: 'a' }, { label: 'Beta', value: 'a' }] } }] };
+  assert.ok(subset.validate(select).some((e) => /duplicate option value/.test(e)));
+});
+
+
+test('review flags suspicious option value abbreviations without blocking legitimate forms', () => {
+  const option = { type: 'selectboxes', key: 'support', label: 'Support Needs', input: true, values: [
+    { label: 'Mobility assistance', value: 'm' },
+    { label: 'Personal care', value: 'personalCare' },
+  ] };
+  assert.ok(subset.heuristicFlags(option, [option]).some((x) => /one-character stored value/.test(x)));
+  const valid = { display: 'form', components: [option] };
+  assert.deepStrictEqual(subset.validate(valid), [], 'uncertain values need reviewer attention, not an automatic hard failure');
+});
