@@ -13,6 +13,12 @@ Implements project 05 on the server: PDF → Form.io definition (Azure OpenAI `g
 | `BLOB_KEY` | existing storage key |
 | `FORM_IMPORT_CONTAINER_NAME` | **new** — dedicated, access-restricted container for uploaded source PDFs. If unset, imports still work but the PDF is not stored (`form_source.source_blob_url` is NULL) and a warning is logged |
 | `MIS_COMPANY_ID` | company whose employees count as MIS administrators (default `2000`, ANALYTIQ — same rule as the MIS front end) |
+| `FW_LOGGING_METHOD` | optional override of the logger (default `blob`, unchanged). The scripts and tests set `console` so running them never uploads or deletes log files in the blob container |
+| `METABASE_SECRET_KEY` | **moved out of source.** Signing key for embedded Metabase dashboards (`helpers/metabase.js`, `helpers/report_schedule.js`). Not used by form import. Unset: dashboard embedding fails and a warning is printed at start |
+| `NEW_RELIC_API_KEY` | **moved out of source.** New Relic log shipping key (`logger.js`). Unset: nothing is sent to New Relic. Set it in the deployed app settings, or the existing production logging to New Relic stops |
+| `DEV_AUTH_BYPASS` | local testing only, see below. Refused when `NODE_ENV=production` or `FW_ENV=prod` |
+
+The front end has one matching variable, `REACT_APP_METABASE_SECRET_KEY` (see `frontend/.env.example`); it is compiled into the JS bundle, so signing on the server is the safer long-term fix.
 
 ## Endpoints (all under `/api/fieldworker/task_form`, `Authorization: Bearer <MSAL token>`)
 
@@ -42,14 +48,16 @@ Existing endpoints (`/subscribed`, `/forms`, `/form`, task-form assignment) are 
 
 ## Pipeline (`helpers/formIngestion.js`)
 pre-check → (split into 5-page ranges when longer) → model call (`temperature 0`, JSON mode, PDF as `file` part, via `runFoundryRequest`) → parse with salvage → deterministic repair (aliases like `email`→`textfield`, `input:true`, unique camelCase keys ≤ 64) → validate (JSON Schema via `ajv` + option/duplicate checks) → **one** model repair pass if still invalid → manifest (model confidence/notes/page + heuristic flags). Output that cannot be repaired is returned with `problems` for the reviewer; the draft is never thrown away.
-Prompt: `prompts/05-form-ingestion.md` (generated from the code by `node scripts/gen-prompt-doc.js`; a test fails if they drift). Bump `PROMPT_VERSION` and re-run the eval on every prompt change.
+Prompt: `prompts/05-form-ingestion.md` (generated from the code by `node scripts/gen-prompt-doc.js`, which needs no credentials; a test fails if they drift). Bump `PROMPT_VERSION` (now `ff-0.1.0`) and re-run the eval on every prompt change.
+
+**Manifest rules.** Every input component gets a manifest entry with the model's confidence, note and source page plus heuristic flags (very short label, single-option choice, duplicate label, label ending in `*` but not required). Components nested in a datagrid that the model did not list **inherit the nearest datagrid's resolved source page and confidence** (their entry shows `inheritedFrom`, and they are not marked "Model did not report this field"); columns the model did report keep their own values, and a table the model itself omitted is still marked unreported, so its columns inherit that unknown state (confidence 0.5, no page). Every deterministic repair is recorded and returned as `repairLog` (type alias, `input` flag set, key renamed, empty options dropped, and the model repair pass if used).
 
 ## Tests and eval
-- `npm test` — 41 tests, no network or database (model, SQL and blob stubbed): pipeline, repair, chunking, pre-checks, import job flow, publish transaction, pack rules (subscribe/unsubscribe/sync), prompt-doc sync.
+- `npm test` — 60 tests, no network, database or `.env` needed (model, SQL and blob stubbed or a local stand-in server): pipeline, repair, chunking, pre-checks, datagrid manifest inheritance, import job flow, publish transaction, pack rules (subscribe/unsubscribe/sync), prompt document equals the code, Azure caller (JSON-mode fallback, 401/403/404/429 classification, key never in an error), dev auth bypass, `check:env`, `smoke:model --out` and `--runs`, and `noHardcodedSecrets` (fails if any tracked source file hardcodes a key-like value; see `scripts/secretScan.js`).
 - `npm run eval:forms` — runs the real model over `eval/pdfs` against `eval/gold`, writes `eval/results/<promptVersion>.md`. `npm run eval:forms -- --replay` checks the harness itself with a saved reply (not a model result). See `eval/README.md`.
 
 ## Known limits / decisions to confirm
-- **Not yet run against the real model, database or blob storage** — only against stubs. First real run: `npm run eval:forms` with the dev key, then one import through MIS on dev.
+- **What has and has not run on real services is listed in the next section.** Short version: one real model call on one small fictional form; nothing against SQL Server, blob storage, real MSAL tokens or real state PDFs.
 - **Auth audience:** `msalAuth.js` accepts tokens for *its own* environment's app registration, while the MIS UI signs in against the prod registration. Calling dev/test FWAPI from MIS needs a token issued for that environment's scope (or MIS signing in per environment).
 - **Where this lives:** the brief proposes pack curation in `FieldworkerMIS` and the model call in `FWAPI`. Everything is in FWAPI here so MIS needs no new API; moving the admin routes to `FieldworkerMIS` is a copy of `helpers/form_packs.js` (curation half) + the SQL.
 - Jobs are in memory (a restart fails in-flight imports; the engineer re-uploads). Move to a table if that matters.
@@ -57,9 +65,26 @@ Prompt: `prompts/05-form-ingestion.md` (generated from the code by `node scripts
 - Chunks run sequentially (each call is told the keys already used); a 30-page form is ~6 calls.
 - Token cost/page is unmeasured until the first real eval run — agree a budget with the mentor then.
 
+## What has and has not run on real services
+
+| Run on the real Azure OpenAI `gpt-4.1` deployment | Evidence kept in the repo |
+|---|---|
+| `npm run smoke:model -- --out draft.json` on `eval/pdfs/sample-isp-intake.pdf` (2026-10-30, by the team): success, JSON mode accepted together with the PDF file part, 1 call, 24.0 s, 1,351 prompt + 1,937 completion tokens, output parsed, 0 validator errors, 19 fields, 0 auto-repairs | Only the model's response and usage, embedded in `frontend/src/demo/realDraft.js`. The terminal output and `draft.json` were not committed |
+| Scoring that draft against the gold form (hand run): field recall 89.5% (17 of 19; the checkbox group and the table came back with empty labels), type, option and required accuracy 100% | Not saved as a results file |
+| Live conversion of a different PDF (the A7UIR incident report) through `serve:import` and the front end's `start:live`, on a team member's machine | Reported by the team; no output saved |
+
+| Never run on a real service | Status |
+|---|---|
+| `npm run eval:forms` | Only a `--replay` results file is committed; there is no real results file |
+| `npm run e2e:import`, `smoke:model --runs N`, multi-page chunking, the model repair pass, the 429 back-off, the JSON-mode text fallback (the deployment accepted JSON mode, so it never fired) | Exercised only against a local stand-in server and unit tests |
+| SQL Server: the migration `002_form_packs.sql`, publish, packs, subscribe, unsubscribe, sync | Never run; stubbed database in tests only |
+| Blob storage: source-PDF upload to `FORM_IMPORT_CONTAINER_NAME` | Never run |
+| Real MSAL tokens against the import and pack routes | Never run; local runs use the dev auth bypass |
+| Real state PDFs and a real gold set | None exist; the only gold form is the fictional sample, so no accuracy claim can be made |
+
 ## First real run (against Azure OpenAI)
 
-Nothing here has been run against the real Azure deployment yet: the scripts were exercised only against a local stand-in server, and `npm test` uses stubs. Do these in order and stop at the first failure.
+Steps 1 and 2 below have been run once on the real deployment (see above); steps 3 and 4 have not. Do these in order and stop at the first failure.
 
 0. **Set up `.env`** — `cp .env.example .env`, fill in the placeholders (never commit `.env`; it is git-ignored). For steps 1–3 you only need `FOUNDRY_API_KEY` and `FOUNDRY_URL` (the base ending in `/openai/v1`); optionally `FOUNDRY_LLM_MODEL` = your **deployment** name (default `gpt-4.1`). For step 4 also set `FW_ENV=dev`. Scripts never use SQL, and they set `FW_LOGGING_METHOD=console` so they cannot upload or delete anything in the log blob container.
 
@@ -71,6 +96,14 @@ Nothing here has been run against the real Azure deployment yet: the scripts wer
 | 4 | `npm run e2e:import` | Serves only the import routes in-process (dev auth bypass), uploads the PDF to `POST /import`, polls `GET /import/:jobId` | `POST /import -> HTTP 202`, stages `running … done`, `RESULT: SUCCESS`, fields in draft, 0 validator errors. It lists what was skipped (blob upload unless `--with-blob`; SQL; publish) |
 
 `e2e:import -- --url https://<host>/api/fieldworker/task_form/import --token <MSAL access token>` calls a running API instead (the token must be for that API's environment).
+
+### Other `smoke:model` options
+- `npm run smoke:model -- path/to/blank.pdf` uses your own PDF (up to 5 pages for a single call; `--allow-chunking` permits more, one call per 5 pages). `--text-only` skips JSON mode.
+- `--out file.json` also writes the draft Form.io definition, the per-field manifest (type, label, section, source page, confidence, notes, flags, `inheritedFrom`) and the list of auto-repairs applied. It contains no key, URL or headers (the text is also scrubbed for the key before writing), and refuses a path whose file name starts with `.env`.
+- `--runs N` (2 to 10) calls the model N times on the same PDF and prints per run: field count, flagged count, tokens, latency and JSON mode; then the labels that appear in some runs but not all, and the Jaccard overlap of the label sets between runs (pairwise matrix, mean, min, max). With `--out` it writes the combined result (every run's draft plus the comparison). It stops early after a 401, 403 or 404, since further calls cannot succeed. Each run costs a full call.
+
+### Live import API for demos: `npm run serve:import`
+Serves only the import routes (`POST /import`, `GET /import/:jobId`) on `127.0.0.1:4000` (`IMPORT_PORT` changes the port) so the MIS front end can send a real PDF to the real model: start it, then run `npm run start:live` in `frontend/`. Needs `FOUNDRY_API_KEY`, `FOUNDRY_URL` and `FW_ENV=dev`. It uses the dev auth bypass for that process only (refused under `NODE_ENV=production` or when `FW_ENV` is `prod` or unset), accepts browser calls only from `localhost:3000`, uses no SQL, does not store the PDF, and does not serve publish. It has no automated test of its own; it was checked by hand against a local stand-in server and reported working by the team on real Azure.
 
 **Database migration is never run by any script.** `npm run check:env` prints the exact `sqlcmd` command and the target server/database (from your `.env`, `FW_ENV`) for you to review and run yourself.
 
