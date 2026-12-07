@@ -59,10 +59,10 @@ npm test
 (`PUPPETEER_SKIP_DOWNLOAD` stops npm from downloading a ~150 MB Chromium the tests don't need.)
 Copying `.env.example` to `.env` is **not** required for the tests.
 
-**Passing looks like:** 60 lines starting with `ok 1 - …` … `ok 60 - …` and at the end
+**Passing looks like:** 79 lines starting with `ok 1 - …` … `ok 79 - …` and at the end
 ```
-# tests 60
-# pass 60
+# tests 79
+# pass 79
 # fail 0
 ```
 A few `Warning: Cannot polyfill DOMMatrix / Path2D` lines are harmless (an optional pdf.js dependency).
