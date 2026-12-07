@@ -26,16 +26,18 @@ const customLevels = {
 class NewRelicLogger {
   constructor(apiKey, bufferSize = 500, flushInterval = 180000) { // flush to NewRelic after {buffersize} # of logs or {flushInterval} ms
     this.apiKey = apiKey;
+    this.enabled = Boolean(apiKey); // no key configured = nothing is buffered or sent to New Relic
     this.logBuffer = [];
     this.bufferSize = bufferSize;
     this.flushInterval = flushInterval;
     this.isUploading = false;
     
     // Start periodic flush
-    this.startPeriodicFlush();
+    if (this.enabled) this.startPeriodicFlush();
   }
 
   addLog(logEntry) {
+    if (!this.enabled) return;
     // Convert log entry to New Relic format
     const newRelicLog = {
       timestamp: logEntry.timestamp || new Date().toISOString(),
@@ -63,7 +65,7 @@ class NewRelicLogger {
   }
 
   async flushLogs() {
-    if (this.isUploading || this.logBuffer.length === 0) return;
+    if (!this.enabled || this.isUploading || this.logBuffer.length === 0) return;
     
     this.isUploading = true;
     const logsToSend = [...this.logBuffer];
@@ -120,7 +122,8 @@ class NewRelicLogger {
 }
 
 // Initialize New Relic logger
-const newRelicLogger = new NewRelicLogger('3a031eb9c5105f61a40ed9e01a954a61FFFFNRAL');
+// New Relic log shipping key: set NEW_RELIC_API_KEY (see .env.example). No default: it must never live in source.
+const newRelicLogger = new NewRelicLogger(process.env.NEW_RELIC_API_KEY);
 
 
 let logger;

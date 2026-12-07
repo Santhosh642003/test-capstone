@@ -1,7 +1,7 @@
 # Run the AI Form Ingestion demo locally
 
 ```
-AIForms/
+test-capstone/
   frontend/   MIS front end (Import Form + Form Packs)   <- the demo you click through
   backend/    FWAPI "fieldworker" folder (ingestion pipeline, pack endpoints, tests)
 ```
@@ -20,8 +20,8 @@ You only need `frontend/` for the meeting. `backend/` is for running its tests.
 
 **Mac / Linux**
 ```bash
-unzip AIForms-run-local.zip
-cd AIForms/frontend
+git clone -b capstone/form-ingestion https://github.com/Santhosh642003/test-capstone.git
+cd test-capstone/frontend
 npm install --legacy-peer-deps
 cp .env.example .env          # optional for demo mode (start:demo sets REACT_APP_DEMO=1 itself)
 npm run start:demo
@@ -29,18 +29,18 @@ npm run start:demo
 
 **Windows (PowerShell or cmd)**
 ```bat
-tar -xf AIForms-run-local.zip
-cd AIForms\frontend
+git clone -b capstone/form-ingestion https://github.com/Santhosh642003/test-capstone.git
+cd test-capstone\frontend
 npm install --legacy-peer-deps
 copy .env.example .env
 npm run start:demo
 ```
-(or right-click the zip → Extract All, then `cd` into `AIForms\frontend`)
+(no git? download the branch as a zip from GitHub, extract it, and `cd` into `frontend`)
 
 The first compile takes ~1 minute ("Compiled with warnings" is normal: the warnings are in old MIS files, not the new pages). It opens **http://localhost:3000** — you land straight on *Admin Tools → Import Form*, **no Azure login**.
 
 ### Click-through (5 minutes)
-1. **Import Form** → click **Use sample PDF** (or drop `frontend/public/demo/sample-isp-intake.pdf`). Staged progress runs ~10 s.
+1. **Import Form** → click **Replay real GPT-4.1 result** (an unedited response captured from Azure on 2026-10-30; the header says it is a replay, not a live call) or **Use sample PDF (simulated)**. Staged progress runs ~10 s. Dropping your own PDF in plain demo mode is refused (see Live mode below).
 2. **Review screen:** PDF on the left; tabs on the right.
    - **Fields**: confidence badges and ⚑ reasons (e.g. "Ambiguous checkbox group", "Very short label"); click a `p.1` link to jump the PDF; turn on **Needs review only**; edit a label inline (rename **Dx → Primary Diagnosis** and its flag clears); change a type or the Required box.
    - **Builder**: the full Form.io builder on the same draft. **Preview**: the rendered form.
@@ -51,7 +51,7 @@ The first compile takes ~1 minute ("Compiled with warnings" is normal: the warni
 
 ## 2. Backend tests (≈ 2 min)
 ```bash
-cd AIForms/backend
+cd test-capstone/backend
 # Mac/Linux:                      # Windows PowerShell:                 # Windows cmd:
 PUPPETEER_SKIP_DOWNLOAD=1 npm install   # $env:PUPPETEER_SKIP_DOWNLOAD=1; npm install   # set PUPPETEER_SKIP_DOWNLOAD=1 && npm install
 npm test
@@ -59,25 +59,26 @@ npm test
 (`PUPPETEER_SKIP_DOWNLOAD` stops npm from downloading a ~150 MB Chromium the tests don't need.)
 Copying `.env.example` to `.env` is **not** required for the tests.
 
-**Passing looks like:** 22 lines starting with `ok 1 - …` … `ok 22 - …` and at the end
+**Passing looks like:** 60 lines starting with `ok 1 - …` … `ok 60 - …` and at the end
 ```
-# tests 22
-# pass 22
+# tests 60
+# pass 60
 # fail 0
 ```
 A few `Warning: Cannot polyfill DOMMatrix / Path2D` lines are harmless (an optional pdf.js dependency).
 
 ## 3. What is real vs simulated  (say this in the meeting)
-- **Demo mode** (`npm run start:demo`): the "AI" is a **canned model response** for the bundled sample PDF — *any* PDF you upload returns the same draft. Published forms and packs are stored in the **browser's localStorage**; there is no server.
+- **Demo mode** (`npm run start:demo`): there is **no live model**. The two buttons replay saved drafts for the bundled sample PDF: a real GPT-4.1 response captured on 2026-10-30, and a hand-made draft. A PDF you drop yourself is refused, not answered with the sample's fields. Published forms and packs are stored in the **browser's localStorage**; there is no server.
+- **Live mode** (`npm run serve:import` in `backend/`, `npm run start:live` in `frontend/`): a PDF you drop is converted by the **real model** on your Azure deployment, through a local API on `127.0.0.1:4000`. Needs `FOUNDRY_API_KEY`, `FOUNDRY_URL` and `FW_ENV=dev` in `backend/.env`. Publish and packs still use the browser store. Reported working by the team; no output is saved in the repo.
 - The UI itself is real: PDF rendering, field editing, Form.io builder/preview, validation, publish dialog, pack rules.
 - **Backend tests** use a **stubbed model, stubbed SQL and stubbed blob storage**.
-- **Nothing has run against Azure OpenAI, the real SQL Server, Azure Blob, or real state PDFs.** There are no real accuracy, cost or speed numbers yet. The only gold form is the fictional sample.
+- **Run on real Azure OpenAI:** one `smoke:model` call on one small fictional form on 2026-10-30 (JSON mode with the PDF part accepted, 24 s, 3,288 tokens, valid 19-field draft), plus live conversion of one team PDF, reported by the team. **Never run on real services:** `eval:forms`, `e2e:import`, `smoke:model --runs`, multi-page chunking, the real SQL Server (migration, publish, packs), Azure Blob storage, real MSAL tokens, and real state PDFs with gold forms. There are no real accuracy numbers; the only gold form is fictional.
 - The FieldWorker customer app (FWApp) Form Packs section is not built; the "Customer view (preview)" tab only shows the intended behaviour.
 
 ## 4. Real mode: first run against Azure OpenAI (not needed for the meeting)
 In `backend/`: `cp .env.example .env`, fill in `FOUNDRY_API_KEY`, `FOUNDRY_URL` (base ending `/openai/v1`), optionally `FOUNDRY_LLM_MODEL` (your deployment name) and `FW_ENV=dev`, then run in order:
 `npm run check:env` → `npm run smoke:model` → `npm run eval:forms` → `npm run e2e:import`.
-Success output, the top failure messages and the dev-only `DEV_AUTH_BYPASS` flag are described in `backend/FORM_INGESTION.md` ("First real run"). **These scripts were only exercised against a local mock server, not against Azure.** No script runs the SQL migration; `check:env` prints the exact command and target database for you to confirm.
+Success output, the top failure messages and the dev-only `DEV_AUTH_BYPASS` flag are described in `backend/FORM_INGESTION.md` ("First real run"). `check:env` and `smoke:model` have been run on Azure once; `eval:forms` and `e2e:import` have not. `smoke:model` also takes `--out file.json` (writes the draft, manifest and auto-repairs, no secrets) and `--runs N` (repeat N times and compare the labels between runs); details in `backend/FORM_INGESTION.md`. No script runs the SQL migration; `check:env` prints the exact command and target database for you to confirm.
 
 ### Other real-mode settings
 See `frontend/.env.example` / `backend/.env.example` (placeholders; values marked DEMO vs REAL) and `backend/FORM_INGESTION.md` (SQL migration `backend/db/mssql/002_form_packs.sql`, endpoints, config). Needs the dev Azure key, database and blob container.
@@ -94,10 +95,10 @@ See `frontend/.env.example` / `backend/.env.example` (placeholders; values marke
 | Builder/preview look unstyled | You're offline or `cdn.form.io` is blocked. |
 | You see the Microsoft sign-in card instead of Import Form | You started with `npm start` instead of `npm run start:demo`. |
 | Console shows "Can't perform a React state update on an unmounted component" | Known, harmless dev-mode warning. |
-| `npm test`: "Cannot find module" for something | You're in the wrong folder (must be `AIForms/backend`) or `npm install` didn't finish. |
+| `npm test`: "Cannot find module" for something | You're in the wrong folder (must be `backend`) or `npm install` didn't finish. |
 
 ## 6. Avoid these live
 - Every menu item **other than Import Form and Form Packs** (Billing, Dashboards, …) calls real Azure services and will error in demo mode. Don't click them; the DEV/TEST/PROD switch does nothing useful here either.
 - In the Publish dialog, **Form type** and **Company type** open dropdown lists; click an empty part of the dialog title to close one before filling the next field.
 - Builder tab takes a couple of seconds the first time. Don't resize the window while the PDF is rendering.
-- Don't claim the AI result is from a live model — it's simulated in this mode.
+- Don't call a replay a live call. In demo mode both buttons replay saved drafts; only live mode converts a PDF with the model.

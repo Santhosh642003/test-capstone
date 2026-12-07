@@ -13,8 +13,9 @@ const { APIClient, SendEmailRequest } = require("customerio-node");
 const client = new APIClient(CUSTOMERIO_API_KEY);
 
 const METABASE_SITE_URL = "https://reportingserver-eteyfkh8g0f2ctag.eastus-01.azurewebsites.net";
-const METABASE_SECRET_KEY = "09b116eed635e37cc1e2a0e105bb709460085427f4861efb1edbbec872fc660b";
-
+// Signing key for embedded Metabase dashboards: set METABASE_SECRET_KEY (see .env.example). No default: it must never live in source.
+const METABASE_SECRET_KEY = process.env.METABASE_SECRET_KEY;
+if (!METABASE_SECRET_KEY) console.warn('METABASE_SECRET_KEY is not set: Metabase dashboard embedding will fail until it is.');
 const dashboardMap = {
     'Demographics Overview': env === 'prod' ? 38 : env === 'test' ? 35 : 32,
     'Operations Overview': env === 'prod' ? 40 : env === 'test' ? 37 : 34,
