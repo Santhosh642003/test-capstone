@@ -37,12 +37,17 @@ const scoreForm = (generated, gold) => {
   const usedG = new Set(); const usedP = new Set(); const matched = [];
   pairs.forEach(({ gi, pi }) => { if (!usedG.has(gi) && !usedP.has(pi)) { usedG.add(gi); usedP.add(pi); matched.push([g[gi], p[pi]]); } });
 
+  // office-use blocks are in the gold (flagged officeUse) but a prompt may legitimately skip them: report recall without them too
+  const goldNormal = g.map((c, i) => ({ c, i })).filter(({ c }) => !c.officeUse);
+  const goldOfficeUse = g.length - goldNormal.length;
+  const recallExOfficeUse = ratio(goldNormal.filter(({ i }) => usedG.has(i)).length, goldNormal.length);
+
   const typeOk = matched.filter(([a, b]) => a.type === b.type).length;
   const optPairs = matched.filter(([a]) => OPTION_TYPES.has(a.type) || a.type === 'select');
   const optOk = optPairs.filter(([a, b]) => optionLabels(a) === optionLabels(b)).length;
   const reqOk = matched.filter(([a, b]) => !!(a.validate && a.validate.required) === !!(b.validate && b.validate.required)).length;
   return {
-    goldFields: g.length, generatedFields: p.length, matched: matched.length,
+    goldFields: g.length, goldOfficeUse, recallExOfficeUse, generatedFields: p.length, matched: matched.length,
     recall: ratio(matched.length, g.length), precision: ratio(matched.length, p.length),
     typeAccuracy: ratio(typeOk, matched.length), optionAccuracy: ratio(optOk, optPairs.length), requiredAccuracy: ratio(reqOk, matched.length),
     structurallyValid: validate(generated).length === 0,
