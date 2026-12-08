@@ -15,7 +15,7 @@
 7. **Technical handoff and risk boundaries:** [TECHNICAL_HANDOFF.md](../TECHNICAL_HANDOFF.md), [RELEASE_ACCEPTANCE_MATRIX.md](../RELEASE_ACCEPTANCE_MATRIX.md).
 
 ## Video and optional slide deck
-- **Video:** Pending recording and instructor-accessible link. **No recorded human click-through has been supplied or independently verified.**
+- **Video:** [Sprint 6 five-minute software demonstration](https://drive.google.com/file/d/1qi5XdW56s1nFcAQ2UssvsZJCa06hzmb-/view?usp=sharing). Instructor access to this Drive file must be verified.
 - **Presentation slides:** A supporting slide deck has been prepared; it is **not a substitute for the rubric's software demonstration**. Whether a separate PPTX upload is required depends on course instructions. The rubric in the workbook emphasizes the concise functional video.
 - **Excel workbook:** Prepared locally as an editable .xlsx. Actual team hours and one teammate surname must be confirmed before final submission. Add an instructor-accessible file/reference here after uploading it.
 - **Submission platform:** Instructor/Course LMS submission is a separate manual step.
