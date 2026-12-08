@@ -2,6 +2,12 @@
 
 This runbook gives the professor a **reproducible browser demonstration** with observable acceptance checkpoints. The presenter must execute it on a working computer. No screenshot or video is claimed until it has actually been recorded.
 
+## Evidence already captured
+- Final full CI passed: [run 47871819000](https://github.com/shivangisrivastava013/fieldworker-capstone/actions/runs/47871819000), including the frontend demo build and an automated screenshot artifact.
+- Fast syntax/isolated checks passed: [run 47871818852](https://github.com/shivangisrivastava013/fieldworker-capstone/actions/runs/47871818852).
+- **Not yet captured:** narrated five-minute browser walkthrough, human-reviewed screenshots of complete interactive flow and an instructor-accessible video URL.
+- See [CI evidence summary](../../evaluation/SPRINT6_FINAL_CI.md).
+
 ## Prerequisites
 - Node.js 22; Chrome or Edge; internet access for the Form.io CDN.
 - `cd implementation/AIForms/frontend`

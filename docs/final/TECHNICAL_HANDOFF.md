@@ -36,7 +36,7 @@ $env:PUPPETEER_SKIP_DOWNLOAD="1"
 npm install
 npm test
 ```
-Save the full output with process exit code. The current scripts document a 41-test suite but this Sprint 6 handoff only ran a **dependency-free syntax check**, not the full suite.
+The latest verified CI installed dependencies and passed **79/79 backend tests**, plus **9/9 additional backend evaluation-step tests** and **12/12 isolated evaluation-contract tests**, with no failures or cancellations. Fast CI also passed **31 syntax checks and 21 isolated tests**. These results belong to the hardened release commit and are documented in [SPRINT6_FINAL_CI.md](../../evaluation/SPRINT6_FINAL_CI.md). A local rerun is optional for reproducibility, not a missing CI acceptance criterion.
 
 ## Source limitations / technical debt
 - Job state is in memory and does not survive service restarts.
@@ -47,8 +47,11 @@ Save the full output with process exit code. The current scripts document a 41-t
 - A wider gold set and real token, latency, cost and review-time measurements are necessary.
 - Form.io styling depends on a CDN in the demo. Prepare a recorded fallback.
 
+## Academic submission versus sponsor handoff
+Sprint 6's immediate deliverables are the editable backlog/retrospective workbook, source snapshot, passing CI evidence, reproducible browser demo and a recorded five-minute software walkthrough. The latter still needs human capture. A slide deck is optional presentation support unless the instructor explicitly requests one. Source transfer to sponsor-managed repos is a later task.
+
 ## Handoff artifacts
-Final report, demo runbook, acceptance matrix and Sprint 6 verification are in this repository. The Excel workbook and narrated slide deck are packaged as downloadable submission artifacts in the capstone conversation.
+Final report, demo runbook, acceptance matrix, current CI verification and the [Sprint 6 submission index](submission/README.md) are in this repository. The Excel workbook and narrated slide deck are packaged as downloadable submission artifacts in the capstone conversation.
 
 ## Sponsor next decisions
 Decide whether to integrate into sponsor MIS and customer applications; approve database migration and source PDF retention policy; confirm enterprise identity/scopes; supply dev-only model/database/blob credentials; set target accuracy, review time and cost thresholds; sign off after real E2E/role-based testing.

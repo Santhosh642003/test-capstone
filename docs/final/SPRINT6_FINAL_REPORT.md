@@ -35,22 +35,26 @@ In pure demo mode, model results are simulated or saved/replayed and form/pack s
 | 6 | Source reconciliation, final QA audit, reproducible demo, report and handoff | Final handoff PR |
 
 ## Verified evidence
-- 25 selected JavaScript files from the working-source ZIP passed `node --check` on Node v22.16.0 in the Sprint 6 static audit.
-- Historical Sprint 4 supplied log: 24/24 mocked backend tests passed, 0 failed.
-- Historical Sprint 5 supplied report: 26 tests reported, 24 passed, 0 failed assertions, 2 cancelled test-file executions. This was **not** a clean suite result.
-- Replay fixture: **one fictional two-page form**; 100% recall, 100% precision, 94.7% type accuracy, 0% strict option accuracy, 100% required-field accuracy, and 1/1 structurally valid. Replay generated 0 tokens, so its ~0.3s value is replay processing, not live model latency.
-- The working repository documents a 41-test stubbed backend suite; this final audit did **not** install dependencies or rerun it, and makes no passing claim for that count.
+- **Latest successful CI on hardened release commit `2cfacda300f7cab0f197ebcfbd0254d941235148`**: 31/31 JavaScript syntax checks, 21/21 isolated source checks, 79/79 dependency-installed backend tests, 9/9 additional backend evaluation-step tests, and 12/12 isolated evaluation-contract tests, with 0 failures or cancellations. The frontend demo build and automated headless screenshot capture also passed. See [SPRINT6_FINAL_CI.md](../../evaluation/SPRINT6_FINAL_CI.md) and [GitHub Actions](https://github.com/shivangisrivastava013/fieldworker-capstone/actions/runs/47871819000). Separate test commands may overlap; do not add them into one unique test count.
+- **Historical Sprint 4 supplied log**: 24/24 mocked tests passed. **Historical Sprint 5 supplied report**: 24 passed, 2 cancelled; its original test run was not clean. The earlier Sprint 6 audit checked 25/25 JavaScript syntax files but did not rerun the backend suite, later superseded by the CI results above.
+- **Historical teammate real-model report (October 30)**: 18 genuine Azure GPT-4.1 requests across four PDFs, with 0 Form.io structural validation failures reported. This is not a representative field-accuracy assessment or authenticated database test.
+- **Fictional replay fixture**: one two-page form with 100% field recall, 100% precision, 94.7% type accuracy, **0% strict option accuracy**, 100% required-field accuracy and structural validity 1/1. The option audit identified 5 omitted choice labels and 2 wrong stored values. Replay generated zero model tokens and its processing time is not live inference latency.
+- **Course demonstration**: timed localStorage/replay script and a passing automated browser screenshot are available; **a narrated five-minute human walkthrough has not been supplied**.
+
 
 ## Evaluation interpretation
 This evidence establishes that the prototype flow, evaluation harness, baseline fixtures and major code paths exist. It does **not** establish representative model quality, cloud infrastructure reliability, actual end-user review time, cost per form or enterprise-grade authenticated integration. The 0% option score is a specific quality gap, not an acceptable hidden metric.
 
 ## Risks and next actions
-1. Re-run `npm test` on Node 22 in a prepared environment and resolve any cancellations.
+1. Preserve the **already passed** final backend and frontend CI logs, and link the [verified results](../../evaluation/SPRINT6_FINAL_CI.md) from the workbook.
 2. Run the browser demo end-to-end and record a short screen capture. Use `frontend/DEMO.md` and the final runbook.
 3. With sponsor-authorized credentials, perform `check:env`, `smoke:model`, `eval:forms`, and `e2e:import`, recording outputs and model/cost data.
 4. Validate SQL migration, permission boundaries, historical form version preservation, and cross-company sync on approved dev infrastructure.
 5. Expand the gold dataset to representative documents, with a separate strict-options error analysis and review-time measurement.
 6. Obtain sponsor permission and instructor access before sharing code or PDF samples.
+
+## Sprint 6 submission status
+The software implementation and automated verification are complete for the documented prototype scope. Before instructor submission, confirm the team's real hours, backlog statuses and contributions in the workbook; record a <=5-minute browser walkthrough; share the recording and private repository with the instructor; and ensure submission files contain no secrets or restricted customer data. The official FieldWorker-repository transfer and live staging acceptance belong to a later sponsor handoff, not this Sprint 6 submission.
 
 ## Final assessment
 The core engineering value is the **human-in-the-loop form conversion and distribution workflow**, supported by a repeatable demo and source-level implementation. Sprint 6 makes the distinction between demonstrable functionality and production acceptance explicit, leaving the sponsor a concrete, prioritized path to integration.
