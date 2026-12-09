@@ -64,10 +64,26 @@ jobs:
             scripts/ingestion-metrics.js
             test/ingestionMetrics.test.js
             test/evaluationQuality.test.js
+            helpers/pdfTextCheck.js
+            helpers/metabase.js
+            helpers/report_schedule.js
+            scripts/compare-prompt-versions.js
+            scripts/evalSplit.js
+            scripts/goldFormat.js
+            scripts/gold-seed.js
+            scripts/gold-check.js
+            scripts/secretScan.js
+            test/comparePromptVersions.test.js
+            test/goldEval.test.js
+            test/noHardcodedSecrets.test.js
+            test/pdfTextCheck.test.js
+            test/promptVersions.test.js
           )
           for file in "${files[@]}"; do node --check "$file"; done
           echo "PASS: ${#files[@]} syntax checks"
       - name: Run isolated unit tests and audit captured replay
+        env:
+          MIS_COMPANY_ID: "2000"
         run: |
           node --test test/checkEnv.test.js test/promptDoc.test.js test/optionAudit.test.js test/sourceHygiene.test.js test/ingestionMetrics.test.js
           node scripts/audit-option-replay.js

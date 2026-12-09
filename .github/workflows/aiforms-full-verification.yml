@@ -27,6 +27,7 @@ jobs:
       FW_LOGGING_METHOD: console
       FW_ENV: test
       CI: 'true'
+      MIS_COMPANY_ID: "2000"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -109,4 +110,5 @@ jobs:
       - name: Verify adversarial scoring and captured option audit
         env:
           NODE_PATH: /tmp/aiforms-eval-deps/node_modules
+          MIS_COMPANY_ID: "2000"
         run: node --test test/evaluationQuality.test.js test/optionAudit.test.js
