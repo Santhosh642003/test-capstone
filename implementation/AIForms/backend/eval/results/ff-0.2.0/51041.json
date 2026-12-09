@@ -1,0 +1,4527 @@
+{
+  "note": "Smoke-test output from repeated runs on one PDF. Plumbing/stability check, not an accuracy measurement. Contains no credentials.",
+  "generatedAt": "2026-12-07T20:31:17.500Z",
+  "promptVersion": "ff-0.2.0",
+  "deployment": "gpt-4.1",
+  "pdf": "51041.pdf",
+  "pages": 3,
+  "runsRequested": 3,
+  "runsSucceeded": 3,
+  "stoppedEarly": null,
+  "perRun": [
+    {
+      "run": 1,
+      "ok": true,
+      "fieldCount": 56,
+      "flaggedCount": 27,
+      "promptTokens": 4493,
+      "completionTokens": 6019,
+      "totalTokens": 10512,
+      "latencyMs": 73404,
+      "modelCalls": 1,
+      "jsonMode": "json",
+      "validatorErrors": 0,
+      "autoRepairs": 1,
+      "inventedOptions": 0,
+      "labelsNotFound": 1,
+      "repeatedLabels": 24,
+      "droppedBlocks": 1,
+      "skippedRegions": 7
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "fieldCount": 56,
+      "flaggedCount": 27,
+      "promptTokens": 4493,
+      "completionTokens": 5988,
+      "totalTokens": 10481,
+      "latencyMs": 72592,
+      "modelCalls": 1,
+      "jsonMode": "json",
+      "validatorErrors": 0,
+      "autoRepairs": 1,
+      "inventedOptions": 0,
+      "labelsNotFound": 1,
+      "repeatedLabels": 24,
+      "droppedBlocks": 1,
+      "skippedRegions": 8
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "fieldCount": 54,
+      "flaggedCount": 25,
+      "promptTokens": 4493,
+      "completionTokens": 5953,
+      "totalTokens": 10446,
+      "latencyMs": 75980,
+      "modelCalls": 1,
+      "jsonMode": "json",
+      "validatorErrors": 0,
+      "autoRepairs": 1,
+      "inventedOptions": 0,
+      "labelsNotFound": 1,
+      "repeatedLabels": 22,
+      "droppedBlocks": 1,
+      "skippedRegions": 8
+    }
+  ],
+  "labelsInSomeRunsNotAll": [
+    {
+      "label": "(empty label) amPm",
+      "inRuns": [
+        3
+      ],
+      "missingFromRuns": [
+        1,
+        2
+      ]
+    },
+    {
+      "label": "(empty label) incidentTimePeriod",
+      "inRuns": [
+        1,
+        2
+      ],
+      "missingFromRuns": [
+        3
+      ]
+    },
+    {
+      "label": "Subject number",
+      "inRuns": [
+        1,
+        2
+      ],
+      "missingFromRuns": [
+        3
+      ]
+    },
+    {
+      "label": "Subject number (#2)",
+      "inRuns": [
+        1,
+        2
+      ],
+      "missingFromRuns": [
+        3
+      ]
+    }
+  ],
+  "labelOverlapJaccard": {
+    "comparedRuns": [
+      1,
+      2,
+      3
+    ],
+    "pairwise": [
+      [
+        1,
+        1,
+        0.93
+      ],
+      [
+        1,
+        1,
+        0.93
+      ],
+      [
+        0.93,
+        0.93,
+        1
+      ]
+    ],
+    "mean": 0.953,
+    "min": 0.93,
+    "max": 1
+  },
+  "drafts": [
+    {
+      "run": 1,
+      "validatorErrors": [],
+      "definition": {
+        "display": "form",
+        "components": [
+          {
+            "type": "content",
+            "key": "instructions",
+            "html": "INSTRUCTIONS:          1. This is confidential information.<br>2. Use additional blank pages, if required.<br>3. Please number all pages.<br>4. This report may be submitted by e-mail: IncidentReports@fssa.state.in.us or by fax: (317) 233-2320.",
+            "input": false
+          },
+          {
+            "type": "panel",
+            "key": "sectionIConsumerInformation",
+            "title": "SECTION I – CONSUMER INFORMATION (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "subjectNumber",
+                "label": "Subject number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerSSN",
+                "label": "Social Security number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "consumerDOB",
+                "label": "Date of birth (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "consumerCounty",
+                "label": "County",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "consumerGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "serviceType",
+                "label": "Service type:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSGL"
+                  },
+                  {
+                    "label": "Supported Living (SL)",
+                    "value": "supportedLivingSL"
+                  },
+                  {
+                    "label": "Nursing Home",
+                    "value": "nursingHome"
+                  },
+                  {
+                    "label": "Autism Waiver",
+                    "value": "autismWaiver"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHHA"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHHC"
+                  },
+                  {
+                    "label": "Case Management",
+                    "value": "caseManagement"
+                  },
+                  {
+                    "label": "Aged and Disabled Waiver",
+                    "value": "agedAndDisabledWaiver"
+                  },
+                  {
+                    "label": "Habilitation / Vocational",
+                    "value": "habilitationVocational"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLPICFMR"
+                  },
+                  {
+                    "label": "Self Directed Care",
+                    "value": "selfDirectedCare"
+                  },
+                  {
+                    "label": "Developmental Disabilities Waiver",
+                    "value": "developmentalDisabilitiesWaiver"
+                  },
+                  {
+                    "label": "Other Waiver",
+                    "value": "otherWaiver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIIAssociatedPerson",
+            "title": "SECTION II – ASSOCIATED PERSON (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "associatedSubjectNumber",
+                "label": "Subject number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedSSN",
+                "label": "Social Security number (Optional)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "associatedDOB",
+                "label": "Date of birth (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "associatedEmployer",
+                "label": "Employer",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "associatedGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "relationshipToSubject",
+                "label": "Relationship to Subject:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Acquaintance",
+                    "value": "acquaintance"
+                  },
+                  {
+                    "label": "Client, other",
+                    "value": "clientOther"
+                  },
+                  {
+                    "label": "Co-worker",
+                    "value": "coWorker"
+                  },
+                  {
+                    "label": "Employer",
+                    "value": "employer"
+                  },
+                  {
+                    "label": "Family-Guardian",
+                    "value": "familyGuardian"
+                  },
+                  {
+                    "label": "Housemate",
+                    "value": "housemate"
+                  },
+                  {
+                    "label": "Stranger",
+                    "value": "stranger"
+                  },
+                  {
+                    "label": "Habilitation / Vocational Staff",
+                    "value": "habilitationVocationalStaff"
+                  },
+                  {
+                    "label": "Residential Staff",
+                    "value": "residentialStaff"
+                  },
+                  {
+                    "label": "Other",
+                    "value": "other"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIIIReportingPersonAgency",
+            "title": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "reportingPersonName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonPosition",
+                "label": "Position",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonTelephone",
+                "label": "Telephone number with extension",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "dateOfReport",
+                "label": "Date of report (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgency",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgencyEmail",
+                "label": "E-mail of reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "individualSupervisingAtTime",
+                "label": "Individual supervising at the time of incident",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "responsibleSupervisoryProvider",
+                "label": "Responsible supervisory provider",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIVIncidentInformation",
+            "title": "SECTION IV – INCIDENT INFORMATION",
+            "input": false,
+            "components": [
+              {
+                "type": "datetime",
+                "key": "dateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "timeOfIncident",
+                "label": "Time of incident",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "incidentTimePeriod",
+                "label": "",
+                "input": true,
+                "values": [
+                  {
+                    "label": "AM",
+                    "value": "am"
+                  },
+                  {
+                    "label": "PM",
+                    "value": "pm"
+                  }
+                ]
+              },
+              {
+                "type": "radio",
+                "key": "severityOfCondition",
+                "label": "Severity of condition?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Mild",
+                    "value": "mild"
+                  },
+                  {
+                    "label": "Moderate",
+                    "value": "moderate"
+                  },
+                  {
+                    "label": "Severe",
+                    "value": "severe"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "whereIncidentOccurred",
+                "label": "Where incident occurred?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Community",
+                    "value": "community"
+                  },
+                  {
+                    "label": "Own Home",
+                    "value": "ownHome"
+                  },
+                  {
+                    "label": "Hospital",
+                    "value": "hospital"
+                  },
+                  {
+                    "label": "School",
+                    "value": "school"
+                  },
+                  {
+                    "label": "Community Job",
+                    "value": "communityJob"
+                  },
+                  {
+                    "label": "Family Home",
+                    "value": "familyHome"
+                  },
+                  {
+                    "label": "Self Directed Care (SDC)",
+                    "value": "selfDirectedCareSDC"
+                  },
+                  {
+                    "label": "Nursing Facility (NF)",
+                    "value": "nursingFacilityNF"
+                  },
+                  {
+                    "label": "Community Habilitation",
+                    "value": "communityHabilitation"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHHA"
+                  },
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSGL"
+                  },
+                  {
+                    "label": "Workshop",
+                    "value": "workshop"
+                  },
+                  {
+                    "label": "Family Action Council, Habilitation, Activities of Daily Living",
+                    "value": "familyActionCouncilHabilitationActivitiesOfDailyLiving"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHHC"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLPICFMR"
+                  },
+                  {
+                    "label": "Other (Explain):",
+                    "value": "otherExplain"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "whereIncidentOccurredOtherExplain",
+                "label": "Other (Explain):",
+                "input": true
+              },
+              {
+                "type": "panel",
+                "key": "agenciesInformed",
+                "title": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+                "input": false,
+                "components": [
+                  {
+                    "type": "radio",
+                    "key": "apcCpsInformed",
+                    "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "residentialProviderInformed",
+                    "label": "Residential Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "habilitationVocationalProviderInformed",
+                    "label": "Habilitation / Vocational Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "legalGuardianInformed",
+                    "label": "Legal guardian?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfLegalGuardian",
+                    "label": "Name of legal guardian",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "legalGuardianDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "bddsServiceCoordinatorInformed",
+                    "label": "BDDS Service Coordinator?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfBDDSServiceCoordinator",
+                    "label": "Name of BDDS Service Coordinator",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "bddsServiceCoordinatorDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "caseManagerInformed",
+                    "label": "Case Manager?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfCaseManager",
+                    "label": "Name of Case Manager",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "caseManagerDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "policeInformed",
+                    "label": "Police?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "policeDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "bdssInitialIncidentReportNarrativeDetails",
+            "title": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeIncident",
+                "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeActionsTaken",
+                "label": "Describe actions taken after the incident occurred.",
+                "input": true,
+                "rows": 3
+              },
+              {
+                "type": "datetime",
+                "key": "narrativeDateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "narrativeNameOfIndividual",
+                "label": "Name of individual",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "confidentialBDDSInitialIncidentFollowUpReportDetails",
+            "title": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeInvestigation",
+                "label": "Describe investigation into the incident or other follow-up actions taken.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeSystemicActions",
+                "label": "Describe systemic actions being taken to assure health and safety issues.",
+                "input": true,
+                "rows": 3
+              },
+              {
+                "type": "radio",
+                "key": "reportConfirmed",
+                "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Yes",
+                    "value": "yes"
+                  },
+                  {
+                    "label": "No",
+                    "value": "no"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "completedBy",
+                "label": "Completed by:",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "followUpReportingAgency",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "followUpDateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "followUpNameOfIndividual",
+                "label": "Name of individual",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "followUpSSN",
+                "label": "Social Security number",
+                "input": true
+              }
+            ]
+          }
+        ]
+      },
+      "autoRepairs": [
+        {
+          "change": "set-input",
+          "key": "instructions",
+          "value": false
+        }
+      ],
+      "skippedRegions": [
+        {
+          "page": 1,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT State Form 51041 (R / 10-14) BUREAU OF DEVELOPMENTAL DISABILITIES SERVICES",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 1,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        },
+        {
+          "page": 2,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 2,
+          "description": "Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        },
+        {
+          "page": 3,
+          "description": "Page _____ of _____",
+          "reason": "running header/footer"
+        }
+      ],
+      "checks": {
+        "fieldLabelsNotFound": [
+          {
+            "key": "reportConfirmed",
+            "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?"
+          }
+        ],
+        "optionsNotFound": [],
+        "droppedBlocks": [
+          {
+            "page": 1,
+            "text": "For use in reporting all Supervised Group Living (SGL) circumstances listed in 431 IAC 1.1"
+          }
+        ],
+        "repeatedLabels": [
+          {
+            "label": "Subject number",
+            "count": 2
+          },
+          {
+            "label": "Name (Last, first)",
+            "count": 3
+          },
+          {
+            "label": "Social Security number",
+            "count": 2
+          },
+          {
+            "label": "Address (number and street, city, state, and ZIP code)",
+            "count": 2
+          },
+          {
+            "label": "Date of birth (month, day, year)",
+            "count": 2
+          },
+          {
+            "label": "Gender",
+            "count": 2
+          },
+          {
+            "label": "Reporting agency",
+            "count": 2
+          },
+          {
+            "label": "Date of incident (month, day, year)",
+            "count": 3
+          },
+          {
+            "label": "Date (month, day, year)",
+            "count": 4
+          },
+          {
+            "label": "Name of individual",
+            "count": 2
+          }
+        ]
+      },
+      "manifest": [
+        {
+          "key": "subjectNumber",
+          "type": "textfield",
+          "label": "Subject number",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.95,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerSSN",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerDOB",
+          "type": "datetime",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerCounty",
+          "type": "textfield",
+          "label": "County",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "serviceType",
+          "type": "selectboxes",
+          "label": "Service type:",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedSubjectNumber",
+          "type": "textfield",
+          "label": "Subject number",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.95,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedSSN",
+          "type": "textfield",
+          "label": "Social Security number (Optional)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedDOB",
+          "type": "datetime",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedEmployer",
+          "type": "textfield",
+          "label": "Employer",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "relationshipToSubject",
+          "type": "selectboxes",
+          "label": "Relationship to Subject:",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonPosition",
+          "type": "textfield",
+          "label": "Position",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonTelephone",
+          "type": "textfield",
+          "label": "Telephone number with extension",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfReport",
+          "type": "datetime",
+          "label": "Date of report (month, day, year)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgency",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgencyEmail",
+          "type": "textfield",
+          "label": "E-mail of reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "individualSupervisingAtTime",
+          "type": "textfield",
+          "label": "Individual supervising at the time of incident",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "responsibleSupervisoryProvider",
+          "type": "textfield",
+          "label": "Responsible supervisory provider",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "timeOfIncident",
+          "type": "textfield",
+          "label": "Time of incident",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "incidentTimePeriod",
+          "type": "radio",
+          "label": "",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Very short label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "severityOfCondition",
+          "type": "radio",
+          "label": "Severity of condition?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurred",
+          "type": "selectboxes",
+          "label": "Where incident occurred?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurredOtherExplain",
+          "type": "textfield",
+          "label": "Other (Explain):",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "apcCpsInformed",
+          "type": "radio",
+          "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "residentialProviderInformed",
+          "type": "radio",
+          "label": "Residential Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "habilitationVocationalProviderInformed",
+          "type": "radio",
+          "label": "Habilitation / Vocational Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "legalGuardianInformed",
+          "type": "radio",
+          "label": "Legal guardian?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfLegalGuardian",
+          "type": "textfield",
+          "label": "Name of legal guardian",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "legalGuardianDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "bddsServiceCoordinatorInformed",
+          "type": "radio",
+          "label": "BDDS Service Coordinator?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Choice field with a single option"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfBDDSServiceCoordinator",
+          "type": "textfield",
+          "label": "Name of BDDS Service Coordinator",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "bddsServiceCoordinatorDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "caseManagerInformed",
+          "type": "radio",
+          "label": "Case Manager?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfCaseManager",
+          "type": "textfield",
+          "label": "Name of Case Manager",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "caseManagerDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "policeInformed",
+          "type": "radio",
+          "label": "Police?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "policeDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeIncident",
+          "type": "textarea",
+          "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeActionsTaken",
+          "type": "textarea",
+          "label": "Describe actions taken after the incident occurred.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "narrativeDateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "narrativeNameOfIndividual",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeInvestigation",
+          "type": "textarea",
+          "label": "Describe investigation into the incident or other follow-up actions taken.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeSystemicActions",
+          "type": "textarea",
+          "label": "Describe systemic actions being taken to assure health and safety issues.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportConfirmed",
+          "type": "radio",
+          "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Label not found in PDF text"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "completedBy",
+          "type": "textfield",
+          "label": "Completed by:",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followUpReportingAgency",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followUpDateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followUpNameOfIndividual",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followUpSSN",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "validatorErrors": [],
+      "definition": {
+        "display": "form",
+        "components": [
+          {
+            "type": "content",
+            "key": "instructions",
+            "html": "INSTRUCTIONS: 1. This is confidential information.<br>2. Use additional blank pages, if required.<br>3. Please number all pages.<br>4. This report may be submitted by e-mail: IncidentReports@fssa.state.in.us or by fax: (317) 233-2320.",
+            "input": false
+          },
+          {
+            "type": "panel",
+            "key": "sectionIConsumerInformation",
+            "title": "SECTION I – CONSUMER INFORMATION (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "subjectNumber",
+                "label": "Subject number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerSSN",
+                "label": "Social Security number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerDOB",
+                "label": "Date of birth (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerCounty",
+                "label": "County",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "consumerGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "serviceType",
+                "label": "Service type:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSGL"
+                  },
+                  {
+                    "label": "Supported Living (SL)",
+                    "value": "supportedLivingSL"
+                  },
+                  {
+                    "label": "Nursing Home",
+                    "value": "nursingHome"
+                  },
+                  {
+                    "label": "Autism Waiver",
+                    "value": "autismWaiver"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHHA"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHHC"
+                  },
+                  {
+                    "label": "Case Management",
+                    "value": "caseManagement"
+                  },
+                  {
+                    "label": "Aged and Disabled Waiver",
+                    "value": "agedAndDisabledWaiver"
+                  },
+                  {
+                    "label": "Habilitation / Vocational",
+                    "value": "habilitationVocational"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLPICFMR"
+                  },
+                  {
+                    "label": "Self Directed Care",
+                    "value": "selfDirectedCare"
+                  },
+                  {
+                    "label": "Developmental Disabilities Waiver",
+                    "value": "developmentalDisabilitiesWaiver"
+                  },
+                  {
+                    "label": "Other Waiver",
+                    "value": "otherWaiver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIIAssociatedPerson",
+            "title": "SECTION II – ASSOCIATED PERSON (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "associatedSubjectNumber",
+                "label": "Subject number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedSSN",
+                "label": "Social Security number (Optional)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedDOB",
+                "label": "Date of birth (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedEmployer",
+                "label": "Employer",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "associatedGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "relationshipToSubject",
+                "label": "Relationship to Subject:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Acquaintance",
+                    "value": "acquaintance"
+                  },
+                  {
+                    "label": "Client, other",
+                    "value": "clientOther"
+                  },
+                  {
+                    "label": "Co-worker",
+                    "value": "coWorker"
+                  },
+                  {
+                    "label": "Employer",
+                    "value": "employer"
+                  },
+                  {
+                    "label": "Family-Guardian",
+                    "value": "familyGuardian"
+                  },
+                  {
+                    "label": "Housemate",
+                    "value": "housemate"
+                  },
+                  {
+                    "label": "Stranger",
+                    "value": "stranger"
+                  },
+                  {
+                    "label": "Habilitation / Vocational Staff",
+                    "value": "habilitationVocationalStaff"
+                  },
+                  {
+                    "label": "Residential Staff",
+                    "value": "residentialStaff"
+                  },
+                  {
+                    "label": "Other",
+                    "value": "other"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIIIReportingPersonAgency",
+            "title": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "reportingPersonName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonPosition",
+                "label": "Position",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonTelephone",
+                "label": "Telephone number with extension",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "dateOfReport",
+                "label": "Date of report (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgency",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgencyEmail",
+                "label": "E-mail of reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "individualSupervising",
+                "label": "Individual supervising at the time of incident",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "responsibleSupervisoryProvider",
+                "label": "Responsible supervisory provider",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIVIncidentInformation",
+            "title": "SECTION IV – INCIDENT INFORMATION",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "dateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "timeOfIncident",
+                "label": "Time of incident",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "incidentTimePeriod",
+                "label": "",
+                "input": true,
+                "values": [
+                  {
+                    "label": "AM",
+                    "value": "am"
+                  },
+                  {
+                    "label": "PM",
+                    "value": "pm"
+                  }
+                ]
+              },
+              {
+                "type": "radio",
+                "key": "severityOfCondition",
+                "label": "Severity of condition?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Mild",
+                    "value": "mild"
+                  },
+                  {
+                    "label": "Moderate",
+                    "value": "moderate"
+                  },
+                  {
+                    "label": "Severe",
+                    "value": "severe"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "whereIncidentOccurred",
+                "label": "Where incident occurred?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Community",
+                    "value": "community"
+                  },
+                  {
+                    "label": "Own Home",
+                    "value": "ownHome"
+                  },
+                  {
+                    "label": "Hospital",
+                    "value": "hospital"
+                  },
+                  {
+                    "label": "School",
+                    "value": "school"
+                  },
+                  {
+                    "label": "Community Job",
+                    "value": "communityJob"
+                  },
+                  {
+                    "label": "Family Home",
+                    "value": "familyHome"
+                  },
+                  {
+                    "label": "Self Directed Care (SDC)",
+                    "value": "selfDirectedCareSDC"
+                  },
+                  {
+                    "label": "Nursing Facility (NF)",
+                    "value": "nursingFacilityNF"
+                  },
+                  {
+                    "label": "Community Habilitation",
+                    "value": "communityHabilitation"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHHA"
+                  },
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSGL"
+                  },
+                  {
+                    "label": "Workshop",
+                    "value": "workshop"
+                  },
+                  {
+                    "label": "Family Action Council, Habilitation, Activities of Daily Living",
+                    "value": "familyActionCouncilHabilitationActivitiesOfDailyLiving"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHHC"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLPICFMR"
+                  },
+                  {
+                    "label": "Other (Explain):",
+                    "value": "otherExplain"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "whereIncidentOccurredOtherExplain",
+                "label": "Other (Explain):",
+                "input": true
+              },
+              {
+                "type": "panel",
+                "key": "agenciesInformed",
+                "title": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+                "input": false,
+                "components": [
+                  {
+                    "type": "radio",
+                    "key": "apcCpsInformed",
+                    "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "residentialProviderInformed",
+                    "label": "Residential Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "habilitationVocationalProviderInformed",
+                    "label": "Habilitation / Vocational Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "legalGuardianInformed",
+                    "label": "Legal guardian?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfLegalGuardian",
+                    "label": "Name of legal guardian",
+                    "input": true
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "dateLegalGuardianInformed",
+                    "label": "Date (month, day, year)",
+                    "input": true
+                  },
+                  {
+                    "type": "radio",
+                    "key": "bddsServiceCoordinatorInformed",
+                    "label": "BDDS Service Coordinator?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfBDDSServiceCoordinator",
+                    "label": "Name of BDDS Service Coordinator",
+                    "input": true
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "dateBDDSServiceCoordinatorInformed",
+                    "label": "Date (month, day, year)",
+                    "input": true
+                  },
+                  {
+                    "type": "radio",
+                    "key": "caseManagerInformed",
+                    "label": "Case Manager?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfCaseManager",
+                    "label": "Name of Case Manager",
+                    "input": true
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "dateCaseManagerInformed",
+                    "label": "Date (month, day, year)",
+                    "input": true
+                  },
+                  {
+                    "type": "radio",
+                    "key": "policeInformed",
+                    "label": "Police?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "datePoliceInformed",
+                    "label": "Date (month, day, year)",
+                    "input": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "bdssInitialIncidentReportNarrativeDetails",
+            "title": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeIncident",
+                "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeActionsTaken",
+                "label": "Describe actions taken after the incident occurred.",
+                "input": true,
+                "rows": 3
+              },
+              {
+                "type": "textfield",
+                "key": "dateOfIncidentNarrative",
+                "label": "Date of incident (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "nameOfIndividualNarrative",
+                "label": "Name of individual",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "confidentialBDDSInitialIncidentFollowUpReportDetails",
+            "title": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeInvestigation",
+                "label": "Describe investigation into the incident or other follow-up actions taken.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeSystemicActions",
+                "label": "Describe systemic actions being taken to assure health and safety issues.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "radio",
+                "key": "reportConfirmed",
+                "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Yes",
+                    "value": "yes"
+                  },
+                  {
+                    "label": "No",
+                    "value": "no"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "completedBy",
+                "label": "Completed by:",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgencyFollowup",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "dateOfIncidentFollowup",
+                "label": "Date of incident (month, day, year)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "nameOfIndividualFollowup",
+                "label": "Name of individual",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "ssnFollowup",
+                "label": "Social Security number",
+                "input": true
+              }
+            ]
+          }
+        ]
+      },
+      "autoRepairs": [
+        {
+          "change": "set-input",
+          "key": "instructions",
+          "value": false
+        }
+      ],
+      "skippedRegions": [
+        {
+          "page": 1,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT State Form 51041 (R / 10-14) BUREAU OF DEVELOPMENTAL DISABILITIES SERVICES",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 2,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 1,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        },
+        {
+          "page": 3,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        },
+        {
+          "page": 1,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 2,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        }
+      ],
+      "checks": {
+        "fieldLabelsNotFound": [
+          {
+            "key": "reportConfirmed",
+            "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?"
+          }
+        ],
+        "optionsNotFound": [],
+        "droppedBlocks": [
+          {
+            "page": 1,
+            "text": "For use in reporting all Supervised Group Living (SGL) circumstances listed in 431 IAC 1.1"
+          }
+        ],
+        "repeatedLabels": [
+          {
+            "label": "Subject number",
+            "count": 2
+          },
+          {
+            "label": "Name (Last, first)",
+            "count": 3
+          },
+          {
+            "label": "Social Security number",
+            "count": 2
+          },
+          {
+            "label": "Address (number and street, city, state, and ZIP code)",
+            "count": 2
+          },
+          {
+            "label": "Date of birth (month, day, year)",
+            "count": 2
+          },
+          {
+            "label": "Gender",
+            "count": 2
+          },
+          {
+            "label": "Reporting agency",
+            "count": 2
+          },
+          {
+            "label": "Date of incident (month, day, year)",
+            "count": 3
+          },
+          {
+            "label": "Date (month, day, year)",
+            "count": 4
+          },
+          {
+            "label": "Name of individual",
+            "count": 2
+          }
+        ]
+      },
+      "manifest": [
+        {
+          "key": "subjectNumber",
+          "type": "textfield",
+          "label": "Subject number",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.95,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerSSN",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerDOB",
+          "type": "textfield",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerCounty",
+          "type": "textfield",
+          "label": "County",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "serviceType",
+          "type": "selectboxes",
+          "label": "Service type:",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedSubjectNumber",
+          "type": "textfield",
+          "label": "Subject number",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.95,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedSSN",
+          "type": "textfield",
+          "label": "Social Security number (Optional)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedDOB",
+          "type": "textfield",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedEmployer",
+          "type": "textfield",
+          "label": "Employer",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "relationshipToSubject",
+          "type": "selectboxes",
+          "label": "Relationship to Subject:",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonPosition",
+          "type": "textfield",
+          "label": "Position",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonTelephone",
+          "type": "textfield",
+          "label": "Telephone number with extension",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfReport",
+          "type": "textfield",
+          "label": "Date of report (month, day, year)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgency",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgencyEmail",
+          "type": "textfield",
+          "label": "E-mail of reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "individualSupervising",
+          "type": "textfield",
+          "label": "Individual supervising at the time of incident",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "responsibleSupervisoryProvider",
+          "type": "textfield",
+          "label": "Responsible supervisory provider",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfIncident",
+          "type": "textfield",
+          "label": "Date of incident (month, day, year)",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "timeOfIncident",
+          "type": "textfield",
+          "label": "Time of incident",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "incidentTimePeriod",
+          "type": "radio",
+          "label": "",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Very short label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "severityOfCondition",
+          "type": "radio",
+          "label": "Severity of condition?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurred",
+          "type": "selectboxes",
+          "label": "Where incident occurred?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurredOtherExplain",
+          "type": "textfield",
+          "label": "Other (Explain):",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "apcCpsInformed",
+          "type": "radio",
+          "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "residentialProviderInformed",
+          "type": "radio",
+          "label": "Residential Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "habilitationVocationalProviderInformed",
+          "type": "radio",
+          "label": "Habilitation / Vocational Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "legalGuardianInformed",
+          "type": "radio",
+          "label": "Legal guardian?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfLegalGuardian",
+          "type": "textfield",
+          "label": "Name of legal guardian",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateLegalGuardianInformed",
+          "type": "textfield",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "bddsServiceCoordinatorInformed",
+          "type": "radio",
+          "label": "BDDS Service Coordinator?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Choice field with a single option"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfBDDSServiceCoordinator",
+          "type": "textfield",
+          "label": "Name of BDDS Service Coordinator",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateBDDSServiceCoordinatorInformed",
+          "type": "textfield",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "caseManagerInformed",
+          "type": "radio",
+          "label": "Case Manager?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfCaseManager",
+          "type": "textfield",
+          "label": "Name of Case Manager",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateCaseManagerInformed",
+          "type": "textfield",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "policeInformed",
+          "type": "radio",
+          "label": "Police?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "datePoliceInformed",
+          "type": "textfield",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeIncident",
+          "type": "textarea",
+          "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeActionsTaken",
+          "type": "textarea",
+          "label": "Describe actions taken after the incident occurred.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfIncidentNarrative",
+          "type": "textfield",
+          "label": "Date of incident (month, day, year)",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfIndividualNarrative",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeInvestigation",
+          "type": "textarea",
+          "label": "Describe investigation into the incident or other follow-up actions taken.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeSystemicActions",
+          "type": "textarea",
+          "label": "Describe systemic actions being taken to assure health and safety issues.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportConfirmed",
+          "type": "radio",
+          "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Label not found in PDF text"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "completedBy",
+          "type": "textfield",
+          "label": "Completed by:",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgencyFollowup",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfIncidentFollowup",
+          "type": "textfield",
+          "label": "Date of incident (month, day, year)",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfIndividualFollowup",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "ssnFollowup",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "validatorErrors": [],
+      "definition": {
+        "display": "form",
+        "components": [
+          {
+            "type": "content",
+            "key": "instructions",
+            "html": "INSTRUCTIONS:          1. This is confidential information.<br>2. Use additional blank pages, if required.<br>3. Please number all pages.<br>4. This report may be submitted by e-mail: IncidentReports@fssa.state.in.us or by fax: (317) 233-2320.",
+            "input": false
+          },
+          {
+            "type": "panel",
+            "key": "sectionIConsumerInformation",
+            "title": "SECTION I – CONSUMER INFORMATION (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "consumerName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerSocialSecurityNumber",
+                "label": "Social Security number",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "consumerAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "consumerDateOfBirth",
+                "label": "Date of birth (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "consumerCounty",
+                "label": "County",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "consumerGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "serviceType",
+                "label": "Service type:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSgl"
+                  },
+                  {
+                    "label": "Supported Living (SL)",
+                    "value": "supportedLivingSl"
+                  },
+                  {
+                    "label": "Nursing Home",
+                    "value": "nursingHome"
+                  },
+                  {
+                    "label": "Autism Waiver",
+                    "value": "autismWaiver"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHha"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHhc"
+                  },
+                  {
+                    "label": "Case Management",
+                    "value": "caseManagement"
+                  },
+                  {
+                    "label": "Aged and Disabled Waiver",
+                    "value": "agedAndDisabledWaiver"
+                  },
+                  {
+                    "label": "Habilitation / Vocational",
+                    "value": "habilitationVocational"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLpIcfMr"
+                  },
+                  {
+                    "label": "Self Directed Care",
+                    "value": "selfDirectedCare"
+                  },
+                  {
+                    "label": "Developmental Disabilities Waiver",
+                    "value": "developmentalDisabilitiesWaiver"
+                  },
+                  {
+                    "label": "Other Waiver",
+                    "value": "otherWaiver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIiAssociatedPerson",
+            "title": "SECTION II – ASSOCIATED PERSON (Subject number)",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "associatedPersonName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedPersonSocialSecurityNumber",
+                "label": "Social Security number (Optional)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "associatedPersonAddress",
+                "label": "Address (number and street, city, state, and ZIP code)",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "associatedPersonDateOfBirth",
+                "label": "Date of birth (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "associatedPersonEmployer",
+                "label": "Employer",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "associatedPersonGender",
+                "label": "Gender",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Male",
+                    "value": "male"
+                  },
+                  {
+                    "label": "Female",
+                    "value": "female"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "relationshipToSubject",
+                "label": "Relationship to Subject:",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Acquaintance",
+                    "value": "acquaintance"
+                  },
+                  {
+                    "label": "Client, other",
+                    "value": "clientOther"
+                  },
+                  {
+                    "label": "Co-worker",
+                    "value": "coWorker"
+                  },
+                  {
+                    "label": "Employer",
+                    "value": "employer"
+                  },
+                  {
+                    "label": "Family-Guardian",
+                    "value": "familyGuardian"
+                  },
+                  {
+                    "label": "Housemate",
+                    "value": "housemate"
+                  },
+                  {
+                    "label": "Stranger",
+                    "value": "stranger"
+                  },
+                  {
+                    "label": "Habilitation / Vocational Staff",
+                    "value": "habilitationVocationalStaff"
+                  },
+                  {
+                    "label": "Residential Staff",
+                    "value": "residentialStaff"
+                  },
+                  {
+                    "label": "Other",
+                    "value": "other"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIiiReportingPersonAgency",
+            "title": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+            "input": false,
+            "components": [
+              {
+                "type": "textfield",
+                "key": "reportingPersonName",
+                "label": "Name (Last, first)",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonPosition",
+                "label": "Position",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingPersonTelephone",
+                "label": "Telephone number with extension",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "dateOfReport",
+                "label": "Date of report (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgency",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "reportingAgencyEmail",
+                "label": "E-mail of reporting agency",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "individualSupervisingAtTime",
+                "label": "Individual supervising at the time of incident",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "responsibleSupervisoryProvider",
+                "label": "Responsible supervisory provider",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "sectionIvIncidentInformation",
+            "title": "SECTION IV – INCIDENT INFORMATION",
+            "input": false,
+            "components": [
+              {
+                "type": "datetime",
+                "key": "dateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "timeOfIncident",
+                "label": "Time of incident",
+                "input": true
+              },
+              {
+                "type": "radio",
+                "key": "amPm",
+                "label": "",
+                "input": true,
+                "values": [
+                  {
+                    "label": "AM",
+                    "value": "am"
+                  },
+                  {
+                    "label": "PM",
+                    "value": "pm"
+                  }
+                ]
+              },
+              {
+                "type": "radio",
+                "key": "severityOfCondition",
+                "label": "Severity of condition?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Mild",
+                    "value": "mild"
+                  },
+                  {
+                    "label": "Moderate",
+                    "value": "moderate"
+                  },
+                  {
+                    "label": "Severe",
+                    "value": "severe"
+                  }
+                ]
+              },
+              {
+                "type": "selectboxes",
+                "key": "whereIncidentOccurred",
+                "label": "Where incident occurred?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Community",
+                    "value": "community"
+                  },
+                  {
+                    "label": "Own Home",
+                    "value": "ownHome"
+                  },
+                  {
+                    "label": "Hospital",
+                    "value": "hospital"
+                  },
+                  {
+                    "label": "School",
+                    "value": "school"
+                  },
+                  {
+                    "label": "Community Job",
+                    "value": "communityJob"
+                  },
+                  {
+                    "label": "Family Home",
+                    "value": "familyHome"
+                  },
+                  {
+                    "label": "Self Directed Care (SDC)",
+                    "value": "selfDirectedCareSdc"
+                  },
+                  {
+                    "label": "Nursing Facility (NF)",
+                    "value": "nursingFacilityNf"
+                  },
+                  {
+                    "label": "Community Habilitation",
+                    "value": "communityHabilitation"
+                  },
+                  {
+                    "label": "Home Health Agency (HHA)",
+                    "value": "homeHealthAgencyHha"
+                  },
+                  {
+                    "label": "Supervised Group Living (SGL)",
+                    "value": "supervisedGroupLivingSgl"
+                  },
+                  {
+                    "label": "Workshop",
+                    "value": "workshop"
+                  },
+                  {
+                    "label": "Family Action Council, Habilitation, Activities of Daily Living",
+                    "value": "familyActionCouncilHabilitationActivitiesOfDailyLiving"
+                  },
+                  {
+                    "label": "Health and Hospital Corporation (HHC)",
+                    "value": "healthAndHospitalCorporationHhc"
+                  },
+                  {
+                    "label": "Living Provider-Intermediate Care Facility / Mentally Retarded (LP-ICF/MR)",
+                    "value": "livingProviderIntermediateCareFacilityMentallyRetardedLpIcfMr"
+                  },
+                  {
+                    "label": "Other (Explain):",
+                    "value": "otherExplain"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "whereIncidentOccurredOtherExplain",
+                "label": "Other (Explain):",
+                "input": true
+              },
+              {
+                "type": "panel",
+                "key": "agenciesInformed",
+                "title": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+                "input": false,
+                "components": [
+                  {
+                    "type": "radio",
+                    "key": "apcCpsInformed",
+                    "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "residentialProviderInformed",
+                    "label": "Residential Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "habilitationVocationalProviderInformed",
+                    "label": "Habilitation / Vocational Provider?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "radio",
+                    "key": "legalGuardianInformed",
+                    "label": "Legal guardian?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfLegalGuardian",
+                    "label": "Name of legal guardian",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "legalGuardianDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "bddsServiceCoordinatorInformed",
+                    "label": "BDDS Service Coordinator?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfBddsServiceCoordinator",
+                    "label": "Name of BDDS Service Coordinator",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "bddsServiceCoordinatorDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "caseManagerInformed",
+                    "label": "Case Manager?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "textfield",
+                    "key": "nameOfCaseManager",
+                    "label": "Name of Case Manager",
+                    "input": true
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "caseManagerDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  },
+                  {
+                    "type": "radio",
+                    "key": "policeInformed",
+                    "label": "Police?",
+                    "input": true,
+                    "values": [
+                      {
+                        "label": "Yes",
+                        "value": "yes"
+                      },
+                      {
+                        "label": "Not Applicable",
+                        "value": "notApplicable"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "datetime",
+                    "key": "policeDate",
+                    "label": "Date (month, day, year)",
+                    "input": true,
+                    "enableTime": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "bddsInitialIncidentReportNarrativeDetails",
+            "title": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeIncident",
+                "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeActionsTaken",
+                "label": "Describe actions taken after the incident occurred.",
+                "input": true,
+                "rows": 3
+              },
+              {
+                "type": "datetime",
+                "key": "narrativeDateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "narrativeNameOfIndividual",
+                "label": "Name of individual",
+                "input": true
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "key": "bddsInitialIncidentFollowupReportDetails",
+            "title": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+            "input": false,
+            "components": [
+              {
+                "type": "textarea",
+                "key": "describeInvestigation",
+                "label": "Describe investigation into the incident or other follow-up actions taken.",
+                "input": true,
+                "rows": 5
+              },
+              {
+                "type": "textarea",
+                "key": "describeSystemicActions",
+                "label": "Describe systemic actions being taken to assure health and safety issues.",
+                "input": true,
+                "rows": 3
+              },
+              {
+                "type": "radio",
+                "key": "reportConfirmed",
+                "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+                "input": true,
+                "values": [
+                  {
+                    "label": "Yes",
+                    "value": "yes"
+                  },
+                  {
+                    "label": "No",
+                    "value": "no"
+                  }
+                ]
+              },
+              {
+                "type": "textfield",
+                "key": "followupCompletedBy",
+                "label": "Completed by:",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "followupReportingAgency",
+                "label": "Reporting agency",
+                "input": true
+              },
+              {
+                "type": "datetime",
+                "key": "followupDateOfIncident",
+                "label": "Date of incident (month, day, year)",
+                "input": true,
+                "enableTime": false
+              },
+              {
+                "type": "textfield",
+                "key": "followupNameOfIndividual",
+                "label": "Name of individual",
+                "input": true
+              },
+              {
+                "type": "textfield",
+                "key": "followupSocialSecurityNumber",
+                "label": "Social Security number",
+                "input": true
+              }
+            ]
+          }
+        ]
+      },
+      "autoRepairs": [
+        {
+          "change": "set-input",
+          "key": "instructions",
+          "value": false
+        }
+      ],
+      "skippedRegions": [
+        {
+          "page": 1,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT State Form 51041 (R / 10-14) BUREAU OF DEVELOPMENTAL DISABILITIES SERVICES",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 1,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 2,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 2,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "Header: CONFIDENTIAL INCIDENT REPORT Part of State Form 51041 (R / 10-14)",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 3,
+          "description": "Footer: Page _____ of _____",
+          "reason": "running header/footer"
+        },
+        {
+          "page": 1,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        },
+        {
+          "page": 3,
+          "description": "THIS SECTION FOR BDDS CENTRAL OFFICE USE ONLY",
+          "reason": "office-use-only"
+        }
+      ],
+      "checks": {
+        "fieldLabelsNotFound": [
+          {
+            "key": "reportConfirmed",
+            "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?"
+          }
+        ],
+        "optionsNotFound": [],
+        "droppedBlocks": [
+          {
+            "page": 1,
+            "text": "For use in reporting all Supervised Group Living (SGL) circumstances listed in 431 IAC 1.1"
+          }
+        ],
+        "repeatedLabels": [
+          {
+            "label": "Name (Last, first)",
+            "count": 3
+          },
+          {
+            "label": "Social Security number",
+            "count": 2
+          },
+          {
+            "label": "Address (number and street, city, state, and ZIP code)",
+            "count": 2
+          },
+          {
+            "label": "Date of birth (month, day, year)",
+            "count": 2
+          },
+          {
+            "label": "Gender",
+            "count": 2
+          },
+          {
+            "label": "Reporting agency",
+            "count": 2
+          },
+          {
+            "label": "Date of incident (month, day, year)",
+            "count": 3
+          },
+          {
+            "label": "Date (month, day, year)",
+            "count": 4
+          },
+          {
+            "label": "Name of individual",
+            "count": 2
+          }
+        ]
+      },
+      "manifest": [
+        {
+          "key": "consumerName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerSocialSecurityNumber",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerDateOfBirth",
+          "type": "datetime",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerCounty",
+          "type": "textfield",
+          "label": "County",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "consumerGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "serviceType",
+          "type": "selectboxes",
+          "label": "Service type:",
+          "section": "SECTION I – CONSUMER INFORMATION (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonSocialSecurityNumber",
+          "type": "textfield",
+          "label": "Social Security number (Optional)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonAddress",
+          "type": "textfield",
+          "label": "Address (number and street, city, state, and ZIP code)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonDateOfBirth",
+          "type": "datetime",
+          "label": "Date of birth (month, day, year)",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonEmployer",
+          "type": "textfield",
+          "label": "Employer",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "associatedPersonGender",
+          "type": "radio",
+          "label": "Gender",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "relationshipToSubject",
+          "type": "selectboxes",
+          "label": "Relationship to Subject:",
+          "section": "SECTION II – ASSOCIATED PERSON (Subject number)",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonName",
+          "type": "textfield",
+          "label": "Name (Last, first)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonPosition",
+          "type": "textfield",
+          "label": "Position",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingPersonTelephone",
+          "type": "textfield",
+          "label": "Telephone number with extension",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfReport",
+          "type": "datetime",
+          "label": "Date of report (month, day, year)",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgency",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportingAgencyEmail",
+          "type": "textfield",
+          "label": "E-mail of reporting agency",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "individualSupervisingAtTime",
+          "type": "textfield",
+          "label": "Individual supervising at the time of incident",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "responsibleSupervisoryProvider",
+          "type": "textfield",
+          "label": "Responsible supervisory provider",
+          "section": "SECTION III – REPORTING PERSON – REPORTING AGENCY",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "dateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "timeOfIncident",
+          "type": "textfield",
+          "label": "Time of incident",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "amPm",
+          "type": "radio",
+          "label": "",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Very short label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "severityOfCondition",
+          "type": "radio",
+          "label": "Severity of condition?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurred",
+          "type": "selectboxes",
+          "label": "Where incident occurred?",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "whereIncidentOccurredOtherExplain",
+          "type": "textfield",
+          "label": "Other (Explain):",
+          "section": "SECTION IV – INCIDENT INFORMATION",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "apcCpsInformed",
+          "type": "radio",
+          "label": "Adult Protective Care (APC) / Child Protective Services (CPS)?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "residentialProviderInformed",
+          "type": "radio",
+          "label": "Residential Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "habilitationVocationalProviderInformed",
+          "type": "radio",
+          "label": "Habilitation / Vocational Provider?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "legalGuardianInformed",
+          "type": "radio",
+          "label": "Legal guardian?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfLegalGuardian",
+          "type": "textfield",
+          "label": "Name of legal guardian",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "legalGuardianDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "bddsServiceCoordinatorInformed",
+          "type": "radio",
+          "label": "BDDS Service Coordinator?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Choice field with a single option"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfBddsServiceCoordinator",
+          "type": "textfield",
+          "label": "Name of BDDS Service Coordinator",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "bddsServiceCoordinatorDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "caseManagerInformed",
+          "type": "radio",
+          "label": "Case Manager?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "nameOfCaseManager",
+          "type": "textfield",
+          "label": "Name of Case Manager",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "caseManagerDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "policeInformed",
+          "type": "radio",
+          "label": "Police?",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "policeDate",
+          "type": "datetime",
+          "label": "Date (month, day, year)",
+          "section": "INDICATE WHICH OF THE FOLLOWING AGENCIES AND INDIVIDUALS HAVE BEEN INFORMED:",
+          "sourcePage": 1,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeIncident",
+          "type": "textarea",
+          "label": "Describe the incident, condition or injury (who, what, where, how and when) and what was observed or heard.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeActionsTaken",
+          "type": "textarea",
+          "label": "Describe actions taken after the incident occurred.",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "narrativeDateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "narrativeNameOfIndividual",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "BDDS INITIAL INCIDENT REPORT NARRATIVE DETAILS",
+          "sourcePage": 2,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeInvestigation",
+          "type": "textarea",
+          "label": "Describe investigation into the incident or other follow-up actions taken.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "describeSystemicActions",
+          "type": "textarea",
+          "label": "Describe systemic actions being taken to assure health and safety issues.",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "reportConfirmed",
+          "type": "radio",
+          "label": "If reported abuse, neglect, or exploitation, was the report confirmed by the entity responsible for follow-up?",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Label not found in PDF text"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followupCompletedBy",
+          "type": "textfield",
+          "label": "Completed by:",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followupReportingAgency",
+          "type": "textfield",
+          "label": "Reporting agency",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followupDateOfIncident",
+          "type": "datetime",
+          "label": "Date of incident (month, day, year)",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followupNameOfIndividual",
+          "type": "textfield",
+          "label": "Name of individual",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        },
+        {
+          "key": "followupSocialSecurityNumber",
+          "type": "textfield",
+          "label": "Social Security number",
+          "section": "CONFIDENTIAL BDDS INITIAL INCIDENT FOLLOW-UP REPORT DETAILS",
+          "sourcePage": 3,
+          "confidence": 0.98,
+          "notes": "",
+          "flags": [
+            "Duplicate label"
+          ],
+          "inheritedFrom": null
+        }
+      ]
+    }
+  ]
+}
