@@ -159,4 +159,11 @@ exports.FOUNDRY_LLM_MODEL = FOUNDRY_LLM_MODEL;
 // Form ingestion (project 05): blank state PDFs uploaded in MIS are kept in a dedicated, restricted container.
 exports.FORM_IMPORT_CONTAINER_NAME = process.env.FORM_IMPORT_CONTAINER_NAME;
 // Only employees of this company (ANALYTIQ, the MIS operator) may import forms or curate packs.
-exports.MIS_COMPANY_ID = Number(process.env.MIS_COMPANY_ID || 2000);
+const configuredMisCompanyId = process.env.MIS_COMPANY_ID;
+
+exports.MIS_COMPANY_ID =
+  configuredMisCompanyId &&
+  /^[1-9]\d*$/.test(configuredMisCompanyId) &&
+  Number.isSafeInteger(Number(configuredMisCompanyId))
+    ? Number(configuredMisCompanyId)
+    : null;

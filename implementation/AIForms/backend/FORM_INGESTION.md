@@ -12,8 +12,7 @@ Implements project 05 on the server: PDF → Form.io definition (Azure OpenAI `g
 | `FOUNDRY_API_KEY`, `FOUNDRY_LLM_MODEL` | already used by `sdr.js`; the model call fails cleanly if the key is missing |
 | `BLOB_KEY` | existing storage key |
 | `FORM_IMPORT_CONTAINER_NAME` | **new** — dedicated, access-restricted container for uploaded source PDFs. If unset, imports still work but the PDF is not stored (`form_source.source_blob_url` is NULL) and a warning is logged |
-| `MIS_COMPANY_ID` | company whose employees count as MIS administrators (default `2000`, ANALYTIQ — same rule as the MIS front end) |
-
+| `MIS_COMPANY_ID` | Required positive integer identifying the MIS company. No default is provided. If missing or invalid, MIS-only endpoints deny access. FieldWorker must confirm the correct value before enabling these endpoints.
 ## Endpoints (all under `/api/fieldworker/task_form`, `Authorization: Bearer <MSAL token>`)
 
 MIS administrators only (`requireMsalIdentity` + `requireMisAdmin`):
