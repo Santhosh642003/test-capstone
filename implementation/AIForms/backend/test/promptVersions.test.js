@@ -13,6 +13,8 @@ const fi = require('../helpers/formIngestion');
 
 const V1 = prompts.getPrompts('ff-0.1.0');
 const V2 = prompts.getPrompts('ff-0.2.0');
+// Windows checkouts with core.autocrlf=true turn the committed LF line endings into CRLF; the prompts in code use LF.
+const readLF = (...parts) => fs.readFileSync(path.join(__dirname, ...parts), 'utf8').replace(/\r\n/g, '\n');
 const SAMPLE_PDF = fs.readFileSync(path.join(__dirname, '..', 'eval', 'pdfs', 'sample-isp-intake.pdf'));
 const GOLD = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'eval', 'gold', 'sample-isp-intake.json'), 'utf8'));
 
@@ -25,7 +27,7 @@ test('versions: ff-0.2.0 is current, ff-0.1.0 stays available, unknown versions 
 });
 
 test('ff-0.1.0 is frozen: its three prompts are verbatim in the archived document, so its results stay reproducible', () => {
-  const archive = fs.readFileSync(path.join(__dirname, '..', 'prompts', 'archive', '05-form-ingestion.ff-0.1.0.md'), 'utf8');
+  const archive = readLF('..', 'prompts', 'archive', '05-form-ingestion.ff-0.1.0.md');
   [V1.SYSTEM_PROMPT, V1.CONTRACT_PROMPT, V1.REPAIR_PROMPT].forEach((t) => assert.ok(archive.includes(t), 'the ff-0.1.0 text changed: never edit a released version'));
   assert.ok(!V1.CONTRACT_PROMPT.includes('skippedRegions'));
   assert.strictEqual(V1.emitsSkippedRegions, false);
@@ -53,7 +55,7 @@ test('ff-0.2.0 carries every new rule and keeps the old system prompt', () => {
 });
 
 test('the current prompt document names the version, links the archive and states the changes', () => {
-  const doc = fs.readFileSync(path.join(__dirname, '..', 'prompts', '05-form-ingestion.md'), 'utf8');
+  const doc = readLF('..', 'prompts', '05-form-ingestion.md');
   assert.match(doc, /Prompt version:\*\* `ff-0\.2\.0` \(current\)/);
   assert.match(doc, /archive\/05-form-ingestion\.ff-0\.1\.0\.md/);
   assert.match(doc, /What changed from ff-0\.1\.0/);
