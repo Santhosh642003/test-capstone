@@ -15,7 +15,7 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import PdfViewer from './PdfViewer';
 import { useNotify } from './Feedback';
-import { DEMO_MODE, LIVE_API } from '../config';
+import { DEMO_MODE, LIVE_API, LIVE_IMPORT_URL } from '../config';
 import { heuristicFlags, flatten, validate } from '../formio/validate';
 import {
   COMPANY_TYPES, US_STATES, buildManifest, getImportJob, listCommunityForms, precheck, publishForm, startImport,
@@ -44,6 +44,7 @@ const fieldFlags = (row, component) => {
   const reasons = [];
   if (row.notes) reasons.push(row.notes);
   heuristicFlags(component).forEach((h) => reasons.push(h));
+  (row.serverFlags || []).forEach((h) => { if (!reasons.includes(h)) reasons.push(h); }); // flags computed by the import server (live mode)
   const lvl = confidenceLevel(row.confidence);
   const flagged = reasons.length > 0 || (lvl && lvl.color !== 'success');
   return { reasons, flagged, level: lvl ? lvl : (reasons.length ? { label: 'Check', color: 'warning' } : null) };
@@ -111,7 +112,7 @@ function UploadStep({ onFile, error, busy }) {
         <Box sx={{ textAlign: 'center', mt: 3 }}>
           <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
             {LIVE_API
-              ? 'LIVE MODE: a PDF you drop above is converted by the real model through your local import API (about 15-60 s). The two buttons below only replay saved drafts for the bundled sample form.'
+              ? 'A PDF you drop above is converted by the real model through your local import server (about 15-60 s). The two buttons below only replay saved drafts for the bundled sample form.'
               : 'Demo mode: no live model, so dropping your own PDF is refused. “Replay real GPT-4.1 result” shows an unedited response captured from Azure for the bundled sample; “simulated” is a hand-made draft.'}
           </Typography>
           <Stack direction="row" spacing={2} justifyContent="center">
@@ -123,6 +124,18 @@ function UploadStep({ onFile, error, busy }) {
     </Box>
   );
 }
+
+// Clear message for a failed request: server not running, a server-side refusal, or something unexpected.
+const requestError = (e, fallback) => {
+  if (LIVE_API && !e.response) {
+    return `Cannot reach the live import server at ${LIVE_IMPORT_URL}. Start it with "npm run serve:import" in the backend folder (it needs the Azure OpenAI settings in backend/.env), then try again.`;
+  }
+  const status = e.response?.status;
+  const message = e.response?.data?.message;
+  if (message) return LIVE_API && status ? `${message} (import server, HTTP ${status})` : message;
+  if (LIVE_API && status) return `The import server answered HTTP ${status}. Check the backend terminal for details.`;
+  return fallback;
+};
 
 // ---- Processing step ----
 function ProcessingStep({ filename, job }) {
@@ -393,10 +406,10 @@ export default function ImportForm({ apiurl, user, onNavigate }) {
       try {
         const res = await getImportJob(apiurl, jobId);
         if (res.status === 'done') { setDraft(res.draft); setStep('review'); }
-        else if (res.status === 'failed') { setError(res.error || 'The model could not convert this PDF.'); setStep('upload'); }
+        else if (res.status === 'failed') { setError(`The import failed: ${res.error || 'the model could not convert this PDF.'}`); setStep('upload'); }
         else { setJob(res); poll(jobId); }
       } catch (e) {
-        setError('Lost contact with the import service. Please try again.');
+        setError(requestError(e, 'Lost contact with the import service. Please try again.'));
         setStep('upload');
       }
     }, 700);
@@ -408,18 +421,23 @@ export default function ImportForm({ apiurl, user, onNavigate }) {
     if (problem) { setError(problem); return; }
     if (DEMO_MODE && !LIVE_API && variant === 'dropped') {
       // Without a live API the demo can only show saved drafts for the bundled sample: never show them for someone else's PDF.
-      setError('Demo mode has no live model, so it cannot convert your own PDF. It can only show the bundled sample (use the buttons below). To convert any PDF with the real model, start the live import API and run "npm run start:live" (see DEMO.md, "Live mode").');
+      setError('Demo mode has no live model, so it cannot convert your own PDF. It can only show the bundled sample (use the buttons below). To convert any PDF with the real model, start the live import server ("npm run serve:import" in backend/) and run "npm run start:live" in frontend/ (see RUN_LOCAL.md, "Live import mode").');
       return;
     }
     setFile(f); setJob(null); setStep('processing');
     try { const id = await startImport(apiurl, f, variant); setJobId(id); poll(id); }
-    catch (e) { setError(e.response?.data?.message || 'Upload failed. Please try again.'); setStep('upload'); }
+    catch (e) { setError(requestError(e, 'Upload failed. Please try again.')); setStep('upload'); }
   };
 
   const restart = () => { clearTimeout(timer.current); setStep('upload'); setFile(null); setDraft(null); setPublished(null); setError(''); };
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+      {LIVE_API && (
+        <Alert severity="info" sx={{ mx: 3, mt: 2 }}>
+          <b>Live model import.</b> Publish and form packs are simulated.
+        </Alert>
+      )}
       {step !== 'review' && (
         <Box sx={{ px: 3, pt: 2 }}>
           <Typography variant="h5" fontWeight={600}>Import Form</Typography>

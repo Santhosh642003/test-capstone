@@ -152,6 +152,7 @@ export const buildManifest = (definition, meta = {}) => flatten(definition).map(
   sourcePage: meta[c.key]?.sourcePage ?? null,
   confidence: meta[c.key]?.confidence ?? null,
   notes: meta[c.key]?.notes ?? '',
+  serverFlags: meta[c.key]?.flags ?? [], // heuristic and PDF-text flags from the import server (empty in canned demo mode)
 }));
 
 // ---------- Community forms ----------

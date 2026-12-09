@@ -45,8 +45,11 @@ const DEMO_MODE = process.env.REACT_APP_DEMO === '1';
 // Feature flag for the Import Form and Form Packs pages (brief §6).
 const IMPORT_FORM_ENABLED = DEMO_MODE || process.env.REACT_APP_IMPORT_FORM_ENABLED === 'true';
 
-// Demo + live: PDFs the user DROPS are sent to this local import API (backend: `npm run serve:import`) and converted by the
-// real model. The bundled-sample buttons keep replaying saved drafts. Empty = no live model in demo mode.
-const LIVE_API = DEMO_MODE ? (process.env.REACT_APP_LIVE_API || '') : '';
+// Live import (demo mode only): when REACT_APP_LIVE_IMPORT_URL is set (for example http://127.0.0.1:4100), a PDF the user chooses
+// in Import Form is uploaded to the local import server (backend: `npm run serve:import`) and converted by the real model. Publish
+// and Form Packs stay simulated. The bundled-sample buttons keep replaying saved drafts. Unset or empty = canned demo, as before.
+const LIVE_IMPORT_URL = DEMO_MODE ? String(process.env.REACT_APP_LIVE_IMPORT_URL || '').trim().replace(/\/+$/, '') : '';
+// The server mounts the import routes at /api/fieldworker/task_form/import; formsApi appends /task_form/import to this base.
+const LIVE_API = LIVE_IMPORT_URL ? `${LIVE_IMPORT_URL}/api/fieldworker` : '';
 
-export { DEMO_MODE, IMPORT_FORM_ENABLED, LIVE_API };
+export { DEMO_MODE, IMPORT_FORM_ENABLED, LIVE_API, LIVE_IMPORT_URL };
