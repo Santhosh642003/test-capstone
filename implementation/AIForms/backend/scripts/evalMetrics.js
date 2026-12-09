@@ -21,9 +21,13 @@ const similarity = (a, b) => Math.max(jaccard(a, b), levRatio(a, b));
 const MATCH_THRESHOLD = 0.8;
 
 // Compare the option's visible label AND stored value. Matching labels with a wrong stored value is not a correct Form.io conversion.
-const optionLabels = (c) => (c.type === 'select' ? (c.data && c.data.values) || [] : c.values || [])
-  .map((v) => JSON.stringify([norm(v.label), String(v.value ?? '')]))
-  .sort().join('|');
+// A gold option with no stored value (the compact gold format records labels only) is compared on its label alone.
+const optionsOf = (c) => (c.type === 'select' ? (c.data && c.data.values) || [] : c.values || []);
+const sameOptions = (goldC, genC) => {
+  const byLabel = (list) => list.map((v) => ({ label: norm(v.label), value: v.value })).sort((a, b) => (a.label < b.label ? -1 : a.label > b.label ? 1 : 0));
+  const a = byLabel(optionsOf(goldC)); const b = byLabel(optionsOf(genC));
+  return a.length === b.length && a.every((o, i) => o.label === b[i].label && (o.value === undefined || String(o.value ?? '') === String(b[i].value ?? '')));
+};
 const ratio = (num, den) => (den === 0 ? null : num / den);
 
 /**
@@ -42,10 +46,14 @@ const scoreForm = (generated, gold) => {
 
   const typeOk = matched.filter(([a, b]) => a.type === b.type).length;
   const optPairs = matched.filter(([a]) => OPTION_TYPES.has(a.type) || a.type === 'select');
-  const optOk = optPairs.filter(([a, b]) => optionLabels(a) === optionLabels(b)).length;
+  const optOk = optPairs.filter(([a, b]) => sameOptions(a, b)).length;
   const reqOk = matched.filter(([a, b]) => !!(a.validate && a.validate.required) === !!(b.validate && b.validate.required)).length;
+  // office-use blocks are in the gold (flagged officeUse) but a prompt may legitimately skip them: report recall without them too
+  const goldNormal = g.map((c, i) => ({ c, i })).filter(({ c }) => !c.officeUse);
+  const goldOfficeUse = g.length - goldNormal.length;
+  const recallExOfficeUse = ratio(goldNormal.filter(({ i }) => usedG.has(i)).length, goldNormal.length);
   return {
-    goldFields: g.length, generatedFields: p.length, matched: matched.length,
+    goldFields: g.length, goldOfficeUse, recallExOfficeUse, generatedFields: p.length, matched: matched.length,
     recall: ratio(matched.length, g.length), precision: ratio(matched.length, p.length),
     typeAccuracy: ratio(typeOk, matched.length), optionAccuracy: ratio(optOk, optPairs.length), requiredAccuracy: ratio(reqOk, matched.length),
     structurallyValid: validate(generated).length === 0,

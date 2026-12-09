@@ -59,12 +59,14 @@ const listFiles = (root) => {
   return found;
 };
 
-/** The folder to scan: the repo root (backend + frontend) in a git checkout, the folder holding backend/ and frontend/ when
- * unzipped, otherwise backend itself. */
+/** The folder to scan: the folder holding backend/ and frontend/ when they sit side by side (the project's own tree, even when it is
+ * a sub-folder of a larger repository, so unrelated documents elsewhere in that repository are not scanned); otherwise the git
+ * repo root, otherwise backend itself. */
 const projectRoot = (backendDir) => {
-  try { return execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: backendDir, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { /* not git */ }
   const parent = path.dirname(backendDir);
-  return fs.existsSync(path.join(parent, 'frontend')) ? parent : backendDir;
+  if (fs.existsSync(path.join(parent, 'frontend'))) return parent;
+  try { return execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: backendDir, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (e) { /* not git */ }
+  return backendDir;
 };
 
 const scanTree = (root) => listFiles(root).flatMap((rel) => {

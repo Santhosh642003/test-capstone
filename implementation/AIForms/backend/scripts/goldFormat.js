@@ -202,7 +202,8 @@ const compactToDefinition = (g) => {
   const comp = (e) => {
     const c = { type: e.type, key: key(), label: e.label, input: true, validate: { required: !!e.required } };
     if (Array.isArray(e.options)) {
-      const values = e.options.map((o) => ({ label: o, value: labelKey(o) || 'option' }));
+      // no stored value: the compact gold records printed labels only, so scoring compares these options on their label alone
+      const values = e.options.map((o) => ({ label: o }));
       if (e.type === 'select') c.data = { values }; else c.values = values;
     }
     if (e.officeUse) c.officeUse = true;

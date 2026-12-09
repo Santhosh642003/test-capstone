@@ -6,6 +6,8 @@
 //          --out <file.json>  also write the draft Form.io definition, the per-field manifest (type, label, section, source
 //                             page, confidence, notes, flags) and the list of auto-repairs to that file. Contains no secrets:
 //                             no key, URL, headers or raw model text, and the file is scrubbed for the key before writing.
+//          --prompt <version>  use an earlier prompt version (default: the current one), e.g. --prompt ff-0.1.0, so results for two versions can be
+//                             compared on the same PDF (see scripts/compare-prompt-versions.js)
 //          --runs N           call the model N times (2-10) on the same PDF and compare: per-run field count, flagged count,
 //                             tokens and latency; labels that appear in some runs but not all; Jaccard overlap of the label sets
 //                             between runs. With --out the combined result (every run's draft + the comparison) is written
@@ -24,7 +26,9 @@ const outArg = outIdx === -1 ? null : args[outIdx + 1];
 const runsIdx = args.indexOf('--runs');
 const runsArg = runsIdx === -1 ? null : args[runsIdx + 1];
 const runsN = runsIdx === -1 ? 1 : Number(runsArg);
-const valueIdx = new Set([outIdx + 1, runsIdx + 1].filter((i) => i > 0));
+const promptIdx = args.indexOf('--prompt');
+const promptArg = promptIdx === -1 ? null : args[promptIdx + 1];
+const valueIdx = new Set([outIdx + 1, runsIdx + 1, promptIdx + 1].filter((i) => i > 0));
 const pdfArg = args.find((a, i) => !a.startsWith('--') && !valueIdx.has(i));
 const pdfPath = path.resolve(pdfArg || path.join(__dirname, '..', 'eval', 'pdfs', 'sample-isp-intake.pdf'));
 
@@ -46,6 +50,8 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
   }
   if (!fs.existsSync(pdfPath)) { console.log(`NOT RUN: PDF not found: ${pdfPath}`); process.exit(2); }
   if (runsIdx !== -1 && (!Number.isInteger(runsN) || runsN < 1 || runsN > 10)) { console.log(`NOT RUN: --runs needs a whole number from 1 to 10 (got "${runsArg}"). Each run is a separate model call.`); process.exit(2); }
+  const promptVersion = promptArg || fi.PROMPT_VERSION;
+  try { fi.getPrompts(promptVersion); } catch (e) { console.log(`NOT RUN: ${e.message}`); process.exit(2); }
   if (outIdx !== -1 && (!outArg || outArg.startsWith('--'))) { console.log('NOT RUN: --out needs a file path, e.g. --out draft.json'); process.exit(2); }
   if (outArg && /^\.env/.test(path.basename(outArg))) { console.log('NOT RUN: refusing to write the draft over an .env file.'); process.exit(2); }
   const pdf = fs.readFileSync(pdfPath);
@@ -60,6 +66,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
   line('PDF', `${path.basename(pdfPath)} (${pages} pages, ${(pdf.length / 1024).toFixed(0)} KB)`);
   line('Endpoint host', hostOf(baseUrl));
   line('Deployment (model)', model);
+  line('Prompt version', promptVersion);
   line('Requested mode', flag('--text-only') ? 'text only (JSON mode skipped)' : 'JSON mode + PDF file part (falls back to text if rejected)');
   console.log('');
 
@@ -73,7 +80,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
     const labelRuns = []; // successful runs only
     const drafts = [];
     let aborted = null;
-    console.log('  run  result   fields  flagged  tokens (prompt+completion)  latency  mode');
+    console.log('  run  result   fields  flagged  invented  dropped  tokens (prompt+completion)  latency  mode');
     for (let i = 1; i <= runsN; i += 1) {
       const calls = [];
       const callModel = async (req) => {
@@ -84,20 +91,21 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
       const r0 = Date.now();
       try {
          
-        const res = await fi.runIngestion(pdf, { filename: path.basename(pdfPath), model, callModel, log: () => {} });
+        const res = await fi.runIngestion(pdf, { filename: path.basename(pdfPath), model, callModel, log: () => {}, promptVersion });
         const flagged = res.fields.filter(R.isFlagged).length;
         const rec = {
           run: i, ok: true, fieldCount: res.fields.length, flaggedCount: flagged,
           promptTokens: res.usage.promptTokens, completionTokens: res.usage.completionTokens, totalTokens: res.usage.promptTokens + res.usage.completionTokens,
           latencyMs: Date.now() - r0, modelCalls: calls.length, jsonMode: res.usage.jsonMode, validatorErrors: res.problems.length, autoRepairs: res.repairLog.length,
+          ...R.checkCounts(res),
         };
         per.push(rec);
         labelRuns.push({ run: i, labels: R.labelMap(res.fields) });
         drafts.push({
-          run: i, validatorErrors: res.problems, definition: res.definition, autoRepairs: res.repairLog,
+          run: i, validatorErrors: res.problems, definition: res.definition, autoRepairs: res.repairLog, skippedRegions: res.skippedRegions, checks: res.checks,
           manifest: res.fields.map((f) => ({ key: f.key, type: f.type, label: f.label, section: f.section, sourcePage: f.sourcePage, confidence: f.confidence, notes: f.notes, flags: f.flags, inheritedFrom: f.inheritedFrom })),
         });
-        console.log(`  ${String(i).padStart(3)}  ${(res.problems.length ? 'PROBLEMS' : 'ok').padEnd(8)} ${String(rec.fieldCount).padStart(6)}  ${String(flagged).padStart(7)}  ${`${rec.promptTokens}+${rec.completionTokens}=${rec.totalTokens}`.padEnd(26)}  ${`${(rec.latencyMs / 1000).toFixed(1)}s`.padStart(7)}  ${rec.jsonMode}`);
+        console.log(`  ${String(i).padStart(3)}  ${(res.problems.length ? 'PROBLEMS' : 'ok').padEnd(8)} ${String(rec.fieldCount).padStart(6)}  ${String(flagged).padStart(7)}  ${String(rec.inventedOptions === null ? 'n/a' : rec.inventedOptions).padStart(8)}  ${String(rec.droppedBlocks === null ? 'n/a' : rec.droppedBlocks).padStart(7)}  ${`${rec.promptTokens}+${rec.completionTokens}=${rec.totalTokens}`.padEnd(26)}  ${`${(rec.latencyMs / 1000).toFixed(1)}s`.padStart(7)}  ${rec.jsonMode}`);
       } catch (err) {
         const info = fi.describeFoundryError(err);
         per.push({ run: i, ok: false, latencyMs: Date.now() - r0, errorClass: info.errorClass, status: info.status, hint: info.hint });
@@ -130,7 +138,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
       const combined = {
         note: 'Smoke-test output from repeated runs on one PDF. Plumbing/stability check, not an accuracy measurement. Contains no credentials.',
         generatedAt: new Date().toISOString(),
-        promptVersion: fi.PROMPT_VERSION,
+        promptVersion,
         deployment: model,
         pdf: path.basename(pdfPath),
         pages,
@@ -165,7 +173,7 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
   const t0 = Date.now();
   let result;
   try {
-    result = await fi.runIngestion(pdf, { filename: path.basename(pdfPath), model, callModel, log: () => {} });
+    result = await fi.runIngestion(pdf, { filename: path.basename(pdfPath), model, callModel, log: () => {}, promptVersion });
   } catch (err) {
     const info = fi.describeFoundryError(err);
     console.log('RESULT: FAILURE');
@@ -192,6 +200,14 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
   line('Auto-repairs applied', String(result.usage.repaired));
   const flagged = result.fields.filter((f) => f.flags.length || (f.confidence !== null && f.confidence < 0.85) || f.notes).length;
   line('Fields needing review', `${flagged} (low model confidence, notes, or heuristic flags)`);
+  const cc = require('./smokeRuns').checkCounts(result);
+  
+  line('Prompt version', result.usage.promptVersion);
+  line('Invented options', cc.inventedOptions === null ? 'n/a (PDF text layer unreadable)' : `${cc.inventedOptions} (option labels not found in the PDF text)`);
+  line('Labels not in PDF text', cc.labelsNotFound === null ? 'n/a' : String(cc.labelsNotFound));
+  line('Repeated labels', cc.repeatedLabels === null ? 'n/a' : `${cc.repeatedLabels} field(s) share a label with another`);
+  line('Dropped blocks (heuristic)', cc.droppedBlocks === null ? 'n/a' : String(cc.droppedBlocks));
+  line('Skipped regions listed', `${result.skippedRegions.length}${result.skippedRegions.length ? ` (${result.skippedRegions.slice(0, 3).map((r) => `p${r.page || '?'} ${r.description.slice(0, 30)}`).join('; ')}${result.skippedRegions.length > 3 ? '; ...' : ''})` : ''}`);
   if (result.problems.length) { console.log('\nValidator errors:'); result.problems.slice(0, 15).forEach((e) => console.log(`  - ${e}`)); }
   if (outArg) {
     const outPath = path.resolve(outArg);
@@ -208,6 +224,8 @@ const hostOf = (u) => { try { return new URL(u).host; } catch (e) { return '(inv
       definition: result.definition,
       manifest: result.fields.map((f) => ({ key: f.key, type: f.type, label: f.label, section: f.section, sourcePage: f.sourcePage, confidence: f.confidence, notes: f.notes, flags: f.flags })),
       autoRepairs: result.repairLog,
+      skippedRegions: result.skippedRegions,
+      checks: result.checks,
     };
     const json = fi.scrub(JSON.stringify(draft, null, 2), apiKey);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });

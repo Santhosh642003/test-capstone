@@ -100,6 +100,14 @@ test('--runs 3 --out: per-run table, labels in some runs only, Jaccard overlap, 
     assert.deepStrictEqual(j.perRun.map((r) => r.fieldCount), [19, 18, 19]);
     // county @ 0.6 is flagged in every run; "Dx" (2-character label) adds the short-label flag in runs 1 and 3 only
     assert.deepStrictEqual(j.perRun.map((r) => r.flaggedCount), [2, 1, 2]);
+    // deterministic PDF-text checks ran on every run: nothing invented, nothing dropped; the two "Date Signed" fields are dates, which
+    // the duplicate-label flag exempts, so no repeated label is counted
+    assert.deepStrictEqual(j.perRun.map((r) => r.inventedOptions), [0, 0, 0]);
+    assert.deepStrictEqual(j.perRun.map((r) => r.droppedBlocks), [0, 0, 0]);
+    assert.deepStrictEqual(j.perRun.map((r) => r.repeatedLabels), [0, 0, 0]);
+    assert.strictEqual(j.promptVersion, 'ff-0.2.0');
+    assert.deepStrictEqual(j.drafts[0].skippedRegions, []);
+    assert.ok(j.drafts[0].checks && Array.isArray(j.drafts[0].checks.optionsNotFound));
     assert.deepStrictEqual(j.perRun.map((r) => r.promptTokens), [1001, 1002, 1003]);
     assert.ok(j.perRun.every((r) => r.latencyMs >= 0 && r.totalTokens === r.promptTokens + r.completionTokens));
     assert.deepStrictEqual(j.labelsInSomeRunsNotAll, [{ label: 'Dx', inRuns: [1, 3], missingFromRuns: [2] }]);
