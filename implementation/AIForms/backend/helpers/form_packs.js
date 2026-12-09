@@ -63,7 +63,7 @@ const writeItems = async (transaction, packId, items) => {
   if (found.recordset.length !== items.length) { const e = new Error('Some forms are not community forms.'); e.code = 'BAD_ITEMS'; throw e; }
   await new db.Request(transaction).input('p', db.Int, packId).query('DELETE FROM form_pack_item WHERE pack_id = @p');
   for (let i = 0; i < items.length; i += 1) {
-     
+
     await new db.Request(transaction).input('p', db.Int, packId).input('f', db.Int, items[i]).input('o', db.Int, i + 1)
       .query('INSERT INTO form_pack_item (pack_id, form_id, sort_order) VALUES (@p, @f, @o)');
   }

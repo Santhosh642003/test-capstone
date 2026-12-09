@@ -95,13 +95,13 @@ const countTextCharacters = async (buffer) => {
     console.log = quiet(log);
     console.warn = quiet(warn);
     let pdfjs;
-    try { pdfjs = require('pdfjs-dist/legacy/build/pdf.js'); } finally { console.log = log; console.warn = warn; }  
+    try { pdfjs = require('pdfjs-dist/legacy/build/pdf.js'); } finally { console.log = log; console.warn = warn; }
 
     task = pdfjs.getDocument({ data: new Uint8Array(buffer), useSystemFonts: true, isEvalSupported: false, verbosity: 0 });
     const doc = await task.promise;
     let chars = 0;
     for (let i = 1; i <= doc.numPages; i += 1) {
-       
+
       const content = await (await doc.getPage(i)).getTextContent();
       chars += content.items.reduce((n, it) => n + String(it.str || '').replace(/\s+/g, '').length, 0);
     }

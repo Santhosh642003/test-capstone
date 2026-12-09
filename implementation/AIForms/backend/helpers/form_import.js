@@ -4,7 +4,7 @@ const { BlobServiceClient, StorageSharedKeyCredential } = require('@azure/storag
 
 // models/indexSQL.js connects to SQL Server as soon as it is required, so it is loaded only by the handler that writes
 // (publish). Import + polling never touch the database, which lets smoke/e2e scripts run without any SQL settings.
-const getDb = () => require('../models/indexSQL.js');  
+const getDb = () => require('../models/indexSQL.js');
 const config = require('../config');
 const { FoundryRateLimitError, sendRateLimitResponse } = require('./foundryRateLimit');
 const { defaultLogger: logger } = require('../logger');
@@ -58,7 +58,7 @@ if (DEV_AUTH_BYPASS) logger.warn('DEV_AUTH_BYPASS is ON: MIS routes accept unaut
 // MIS-route authentication: the real MSAL check, or the dev bypass above.
 exports.requireMisIdentity = (req, res, next) => {
   // msalAuth pulls in the SQL layer (it looks the caller up in `employee`), so it is only loaded when a real token check is needed.
-  if (!DEV_AUTH_BYPASS) return require('./msalAuth').requireMsalIdentity(req, res, next);  
+  if (!DEV_AUTH_BYPASS) return require('./msalAuth').requireMsalIdentity(req, res, next);
   req.callerIdentity = { companyId: Number(MIS_COMPANY_ID), employeeId: Number(process.env.DEV_AUTH_BYPASS_EMP_ID) || 1 };
   res.set('X-Dev-Auth-Bypass', 'true');
   logger.warn({ path: req.path }, 'DEV_AUTH_BYPASS: request accepted without a token');
@@ -67,12 +67,34 @@ exports.requireMisIdentity = (req, res, next) => {
 exports.DEV_AUTH_BYPASS = DEV_AUTH_BYPASS;
 
 // Gate for every MIS-only endpoint. Runs after requireMsalIdentity.
+
 exports.requireMisAdmin = (req, res, next) => {
-  if (!req.callerIdentity || Number(req.callerIdentity.companyId) !== Number(MIS_COMPANY_ID)) {
-    return res.status(403).json({ message: 'This action is restricted to MIS administrators.' });
+  const callerCompanyId = req.callerIdentity?.companyId;
+
+  const validMisCompanyId =
+    Number.isSafeInteger(MIS_COMPANY_ID) &&
+    MIS_COMPANY_ID > 0;
+
+  const validCallerCompanyId =
+    callerCompanyId !== null &&
+    callerCompanyId !== undefined &&
+    callerCompanyId !== '' &&
+    Number.isSafeInteger(Number(callerCompanyId)) &&
+    Number(callerCompanyId) > 0;
+
+  if (
+    !validMisCompanyId ||
+    !validCallerCompanyId ||
+    Number(callerCompanyId) !== MIS_COMPANY_ID
+  ) {
+    return res.status(403).json({
+      message: 'This action is restricted to MIS administrators.',
+    });
   }
+
   return next();
 };
+
 
 const statusFor = { EMPTY: 400, NOT_PDF: 415, TOO_LARGE: 413, TOO_MANY_PAGES: 422, FILLED_FORM: 422, NO_TEXT_LAYER: 422, UNREADABLE: 422 };
 
