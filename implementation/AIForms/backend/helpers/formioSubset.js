@@ -152,8 +152,25 @@ const validate = (form) => {
   return [...new Set(errors)];
 };
 
+// The panel or table each input component sits in: its nearest ancestor that has a title or label (null = no section context).
+// Used only to decide whether two same-label fields can be told apart by the section they are in.
+const sectionContexts = (form) => {
+  const out = new Map();
+  const visit = (list, ctx) => (list || []).forEach((c) => {
+    if (!c || typeof c !== 'object') return;
+    if (!LAYOUT_TYPES.has(c.type)) out.set(c, ctx);
+    const next = (c.title || c.label) && (Array.isArray(c.components) || Array.isArray(c.columns)) ? c : ctx;
+    visit(c.components, next);
+    (c.columns || []).forEach((col) => visit(col && col.components, next));
+  });
+  visit(form && form.components, null);
+  return out;
+};
+
 // Flags raised regardless of what the model said about its own confidence (brief section 6).
-const heuristicFlags = (c, allFields = []) => {
+// With `contexts` (from sectionContexts) a repeated label is flagged only when it appears more than once inside the same panel or
+// table, or when there is no section context (null) to separate the copies; a label repeated across different panels is not.
+const heuristicFlags = (c, allFields = [], contexts = null) => {
   const flags = [];
   const label = String(c.label || '').trim();
   if (label.length < 3) flags.push('Very short label');
@@ -167,11 +184,12 @@ const heuristicFlags = (c, allFields = []) => {
       flags.push('Choice uses a one-character stored value; verify the mapping');
     }
   }
-  if (label && allFields.filter((f) => String(f.label || '').trim().toLowerCase() === label.toLowerCase() && f.type !== 'signature').length > 1 && c.type !== 'datetime') {
+  if (label && allFields.filter((f) => String(f.label || '').trim().toLowerCase() === label.toLowerCase() && f.type !== 'signature'
+    && (!contexts || contexts.get(f) === contexts.get(c))).length > 1 && c.type !== 'datetime') {
     flags.push('Duplicate label');
   }
   if (/\*\s*$/.test(label) && !(c.validate && c.validate.required)) flags.push('Label ends with * but field is not required');
   return flags;
 };
 
-module.exports = { SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, repair, validate, heuristicFlags };
+module.exports = { SUPPORTED_TYPES, CONTAINER_TYPES, LAYOUT_TYPES, OPTION_TYPES, KEY_PATTERN, toKey, walk, flattenFields, sectionContexts, repair, validate, heuristicFlags };

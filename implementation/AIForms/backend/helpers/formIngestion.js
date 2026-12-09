@@ -9,12 +9,13 @@ const {
   RATE_LIMIT_STATUSES, FoundryRateLimitError, retryAfterFromHeaders, runFoundryRequest,
 } = require('./foundryRateLimit');
 const {
-  SUPPORTED_TYPES, LAYOUT_TYPES, walk, flattenFields, repair, validate, heuristicFlags,
+  SUPPORTED_TYPES, LAYOUT_TYPES, walk, flattenFields, sectionContexts, repair, validate, heuristicFlags,
 } = require('./formioSubset');
 
 const {
-  PROMPT_VERSION, SYSTEM_PROMPT, CONTRACT_PROMPT, REPAIR_PROMPT, pageRangeNote, priorNote,
+  PROMPT_VERSION, SYSTEM_PROMPT, CONTRACT_PROMPT, REPAIR_PROMPT, pageRangeNote, priorNote, getPrompts,
 } = require('./formIngestionPrompts');
+const { readTextLayer, checkLabels, findDroppedBlocks } = require('./pdfTextCheck');
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_PAGES = 30;
@@ -76,37 +77,13 @@ const precheckPdf = async (buffer) => {
     throw new IngestionError('FILLED_FORM', `This PDF already contains filled-in fields (${filled.slice(0, 3).join(', ')}${filled.length > 3 ? ', ...' : ''}). Upload a blank form only.`);
   }
 
-  const chars = await countTextCharacters(buffer);
+  // The text layer is read once here (pdf.js) and reused for the label checks. null = pdf.js could not open the file: checks are skipped.
+  const textLayer = await readTextLayer(buffer);
+  const chars = textLayer ? textLayer.chars : null;
   if (chars !== null && chars / pages < MIN_CHARS_PER_PAGE) {
     throw new IngestionError('NO_TEXT_LAYER', 'This PDF looks like a scan with no text layer. Only text-based PDFs are supported.');
   }
-  return { pages, bytes: buffer.length, textChars: chars };
-};
-
-// Counts extractable characters with pdfjs (loaded lazily). A scan has pages but (almost) no text. If pdfjs
-// itself cannot open the file the check is skipped (null) rather than blocking an upload pdf-lib could read.
-const countTextCharacters = async (buffer) => {
-  let task;
-  try {
-    // pdf.js prints "Cannot polyfill DOMMatrix/Path2D" when its optional `canvas` package is absent; we only read text, so hide that noise.
-    const { log } = console;
-    const { warn } = console;
-    const quiet = (orig) => (...a) => { if (!/Cannot polyfill/.test(String(a[0]))) orig(...a); };
-    console.log = quiet(log);
-    console.warn = quiet(warn);
-    let pdfjs;
-    try { pdfjs = require('pdfjs-dist/legacy/build/pdf.js'); } finally { console.log = log; console.warn = warn; }
-
-    task = pdfjs.getDocument({ data: new Uint8Array(buffer), useSystemFonts: true, isEvalSupported: false, verbosity: 0 });
-    const doc = await task.promise;
-    let chars = 0;
-    for (let i = 1; i <= doc.numPages; i += 1) {
-
-      const content = await (await doc.getPage(i)).getTextContent();
-      chars += content.items.reduce((n, it) => n + String(it.str || '').replace(/\s+/g, '').length, 0);
-    }
-    return chars;
-  } catch (e) { return null; } finally { if (task) task.destroy().catch(() => {}); }
+  return { pages, bytes: buffer.length, textChars: chars, textLayer };
 };
 
 const planChunks = (pages, size = CHUNK_PAGES) => {
@@ -214,10 +191,19 @@ const makeFoundryCaller = ({ apiKey, baseUrl = 'https://fwfoundry.openai.azure.c
   return { content, usage: data.usage || {}, mode, fallback };
 };
 
+// skippedRegions as the model reported them: [{ page, description, reason }]. Anything else is dropped; text is length-limited.
+const cleanSkipped = (list) => (Array.isArray(list) ? list : [])
+  .filter((r) => r && typeof r === 'object' && String(r.description || '').trim())
+  .map((r) => ({
+    page: Number.isInteger(Number(r.page)) && Number(r.page) > 0 ? Number(r.page) : null,
+    description: String(r.description).trim().slice(0, 300),
+    reason: String(r.reason || '').trim().slice(0, 200),
+  }));
+
 const normaliseEnvelope = (parsed) => {
   const definition = parsed && parsed.definition ? parsed.definition : (parsed && parsed.components ? parsed : null);
   if (!definition) throw new IngestionError('BAD_MODEL_OUTPUT', 'The model output has no "definition".');
-  return { definition, fields: Array.isArray(parsed.fields) ? parsed.fields : [] };
+  return { definition, fields: Array.isArray(parsed.fields) ? parsed.fields : [], skippedRegions: cleanSkipped(parsed.skippedRegions) };
 };
 
 // Joins chunk outputs in page order. A panel that continues across a chunk boundary (same title as the
@@ -225,6 +211,7 @@ const normaliseEnvelope = (parsed) => {
 const mergeChunks = (chunks) => {
   const components = [];
   const fields = [];
+  const skippedRegions = [];
   chunks.forEach((c) => {
     (c.definition.components || []).forEach((comp) => {
       const last = components[components.length - 1];
@@ -234,8 +221,9 @@ const mergeChunks = (chunks) => {
       } else components.push(comp);
     });
     fields.push(...c.fields);
+    (c.skippedRegions || []).forEach((r) => { if (!skippedRegions.some((x) => x.page === r.page && x.description === r.description)) skippedRegions.push(r); });
   });
-  return { definition: { display: 'form', components }, fields };
+  return { definition: { display: 'form', components }, fields, skippedRegions };
 };
 
 const sumUsage = (a, b) => ({
@@ -247,7 +235,7 @@ const sumUsage = (a, b) => ({
  * Per-field manifest for every input component, with the model's own confidence/notes (following
  * key renames made by repair) and heuristic flags added on top.
  */
-const buildManifest = (definition, modelFields, renames) => {
+const buildManifest = (definition, modelFields, renames, extraFlags = new Map()) => {
   const queues = new Map();
   renames.forEach(({ from, to }) => { if (!queues.has(from)) queues.set(from, []); queues.get(from).push(to); });
   const byKey = new Map();
@@ -258,6 +246,7 @@ const buildManifest = (definition, modelFields, renames) => {
   });
   const fields = flattenFields(definition);
   const comps = fields.map((f) => f.component);
+  const contexts = sectionContexts(definition);
 
   // Nearest datagrid ancestor of every input component. A table's columns are not separate things on the page, so a
   // column the model did not list inherits its table's page and confidence instead of being reported as missing.
@@ -277,7 +266,7 @@ const buildManifest = (definition, modelFields, renames) => {
   return fields.map(({ component: c, parent }) => {
     const m = byKey.get(c.key);
     const grid = gridOf.get(c);
-    const flags = heuristicFlags(c, comps);
+    const flags = [...heuristicFlags(c, comps, contexts), ...(extraFlags.get(c.key) || [])];
     const notes = [];
     let sourcePage;
     let confidence;
@@ -313,11 +302,14 @@ const buildManifest = (definition, modelFields, renames) => {
  * @param {object} opts { filename, callModel, onStage(label, progress), log }
  * @returns {{definition, fields, problems, usage}}
  */
-const runIngestion = async (buffer, { filename = 'form.pdf', callModel, onStage = () => {}, log = () => {}, model = 'gpt-4.1' } = {}) => {
+const runIngestion = async (buffer, {
+  filename = 'form.pdf', callModel, onStage = () => {}, log = () => {}, model = 'gpt-4.1', promptVersion = PROMPT_VERSION,
+} = {}) => {
   if (typeof callModel !== 'function') throw new Error('runIngestion requires a callModel function');
+  const prompts = getPrompts(promptVersion); // throws on an unknown version; earlier versions stay runnable for comparison
   const t0 = Date.now();
   onStage(STAGES[1], 15);
-  const { pages } = await precheckPdf(buffer);
+  const { pages, textLayer } = await precheckPdf(buffer);
 
   onStage(STAGES[2], 30);
   let usage = { promptTokens: 0, completionTokens: 0 };
@@ -329,8 +321,8 @@ const runIngestion = async (buffer, { filename = 'form.pdf', callModel, onStage 
     const prior = ranges.length > 1 && i > 0 ? results.slice(0, i).filter(Boolean) : [];
     const priorKeys = []; let lastSection = '';
     prior.forEach((r) => walk(r.definition.components, (c) => { priorKeys.push(c.key); if (c.type === 'panel') lastSection = c.title; }));
-    const text = CONTRACT_PROMPT + pageRangeNote(range) + priorNote(priorKeys, lastSection);
-    const { content, usage: u, mode } = await callModel({ system: SYSTEM_PROMPT, text, pdf, filename, label: `form-ingestion-${range.from}-${range.to}` });
+    const text = prompts.CONTRACT_PROMPT + pageRangeNote(range) + priorNote(priorKeys, lastSection);
+    const { content, usage: u, mode } = await callModel({ system: prompts.SYSTEM_PROMPT, text, pdf, filename, label: `form-ingestion-${range.from}-${range.to}` });
     usage = sumUsage(usage, u || {});
     if (mode && !jsonMode) jsonMode = mode;
     return normaliseEnvelope(parseJsonFromLlmContent(content));
@@ -350,16 +342,19 @@ const runIngestion = async (buffer, { filename = 'form.pdf', callModel, onStage 
   let modelRepairEntry = null;
   if (problems.length) {
     log(`form-ingestion: ${problems.length} validation problems after deterministic repair; asking the model once`);
-    const text = `${REPAIR_PROMPT}\n\nProblems:\n${problems.map((p) => `- ${p}`).join('\n')}\n\nDefinition:\n${JSON.stringify({ definition: fixed.definition, fields: merged.fields })}`;
+    const text = `${prompts.REPAIR_PROMPT}\n\nProblems:\n${problems.map((p) => `- ${p}`).join('\n')}\n\nDefinition:\n${JSON.stringify({ definition: fixed.definition, fields: merged.fields, ...(prompts.emitsSkippedRegions ? { skippedRegions: merged.skippedRegions } : {}) })}`;
     try {
-      const { content, usage: u } = await callModel({ system: SYSTEM_PROMPT, text, pdf: null, filename, label: 'form-ingestion-repair' });
+      const { content, usage: u } = await callModel({ system: prompts.SYSTEM_PROMPT, text, pdf: null, filename, label: 'form-ingestion-repair' });
       usage = sumUsage(usage, u || {});
       modelRepairs = 1;
       modelRepairEntry = { change: 'model-repair-pass', problemsSent: problems.slice(0, 20), accepted: false };
       const again = normaliseEnvelope(parseJsonFromLlmContent(content));
       const refixed = repair(again.definition);
       const reproblems = validate(refixed.definition);
-      if (reproblems.length <= problems.length) { merged = again; fixed = refixed; problems = reproblems; modelRepairEntry.accepted = true; }
+      if (reproblems.length <= problems.length) {
+        merged = { ...again, skippedRegions: again.skippedRegions.length ? again.skippedRegions : merged.skippedRegions };
+        fixed = refixed; problems = reproblems; modelRepairEntry.accepted = true;
+      }
     } catch (e) {
       if (e instanceof FoundryRateLimitError) throw e;
       log(`form-ingestion: repair pass failed: ${e.message}`);
@@ -367,15 +362,32 @@ const runIngestion = async (buffer, { filename = 'form.pdf', callModel, onStage 
   }
 
   onStage(STAGES[4], 90);
-  const fields = buildManifest(fixed.definition, merged.fields, fixed.renames);
+  // Deterministic checks against the PDF's own text (no model): labels and options that are not printed, and printed blocks the
+  // draft neither converted nor listed as skipped. Skipped (checks: null) when pdf.js could not read the file.
+  const skippedRegions = prompts.emitsSkippedRegions ? merged.skippedRegions : [];
+  let checks = null;
+  const extraFlags = new Map();
+  if (textLayer) {
+    const found = checkLabels(fixed.definition, textLayer);
+    const add = (key, flag) => extraFlags.set(key, [...(extraFlags.get(key) || []), flag]);
+    found.fieldLabelsNotFound.forEach((f) => add(f.key, 'Label not found in PDF text'));
+    found.optionsNotFound.forEach((o) => add(o.key, `Option "${o.option}" not found in PDF text`));
+    checks = { ...found, droppedBlocks: findDroppedBlocks(textLayer, fixed.definition, skippedRegions) };
+  }
+  const fields = buildManifest(fixed.definition, merged.fields, fixed.renames, extraFlags);
+  const repeated = new Map();
+  fields.filter((f) => f.flags.includes('Duplicate label')).forEach((f) => repeated.set(f.label, (repeated.get(f.label) || 0) + 1));
+  if (checks) checks.repeatedLabels = [...repeated].map(([label, count]) => ({ label, count }));
   return {
     definition: fixed.definition,
     fields,
     problems,
+    skippedRegions,
+    checks,
     repairLog: [...(modelRepairEntry ? [modelRepairEntry] : []), ...fixed.log],
     usage: {
       model,
-      promptVersion: PROMPT_VERSION,
+      promptVersion,
       pages,
       promptTokens: usage.promptTokens,
       completionTokens: usage.completionTokens,
@@ -390,5 +402,5 @@ const runIngestion = async (buffer, { filename = 'form.pdf', callModel, onStage 
 module.exports = {
   PROMPT_VERSION, STAGES, SYSTEM_PROMPT, CONTRACT_PROMPT, REPAIR_PROMPT, SUPPORTED_TYPES,
   IngestionError, FoundryHttpError, describeFoundryError, scrub, isJsonModeRejection, precheckPdf, planChunks, extractPages, parseJsonFromLlmContent, mergeChunks,
-  buildManifest, makeFoundryCaller, runIngestion, pageRangeNote, MAX_BYTES, MAX_PAGES, CHUNK_PAGES,
+  buildManifest, makeFoundryCaller, runIngestion, pageRangeNote, getPrompts, cleanSkipped, MAX_BYTES, MAX_PAGES, CHUNK_PAGES,
 };
