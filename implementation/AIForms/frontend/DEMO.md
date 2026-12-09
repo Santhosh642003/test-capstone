@@ -24,8 +24,8 @@ Unset `REACT_APP_DEMO` and set `REACT_APP_IMPORT_FORM_ENABLED=true`; the two pag
 Demo mode (`npm run start:demo`) has no model: it can only replay saved drafts for the bundled sample, and it now **refuses** a PDF you drop yourself instead of showing the sample's fields. To convert your own blank PDF with the real GPT-4.1:
 
 1. `backend/.env` needs `FOUNDRY_API_KEY`, `FOUNDRY_URL` (base ending `/openai/v1`), optionally `FOUNDRY_LLM_MODEL`, and **`FW_ENV=dev`** (the local import API refuses to start without it).
-2. Terminal 1: `cd backend` → `npm install` (once) → `npm run serve:import`. It prints `Live import API ready on http://localhost:4000/...`. It listens on localhost only, uses SQL nowhere, stores no PDF, and the dev auth bypass applies to that process only.
-3. Terminal 2: `cd frontend` → `npm run start:live` → open http://localhost:3000. The banner says **LIVE MODE**; drop a blank PDF on the upload box. Expect 15-60 s per 5 pages (longer PDFs are converted 5 pages at a time).
+2. Terminal 1: `cd backend` → `npm install` (once) → `npm run serve:import`. It prints a `LOCAL DEV SERVER: … AUTH BYPASS ON …` line and the address `http://127.0.0.1:4100/...`. It listens on localhost only, uses SQL nowhere, stores no PDF, and the dev auth bypass applies to that process only.
+3. Terminal 2: `cd frontend` → `npm run start:live` → open http://localhost:3000. The banner says **Live model import. Publish and form packs are simulated.**; drop a blank PDF on the upload box. Expect 15-60 s per 5 pages (longer PDFs are converted 5 pages at a time).
 4. The review screen, Builder and Preview then show what the model really returned for your PDF. Publish and the Form Packs tab still use the in-browser demo store.
 
-Port 4000 busy: `IMPORT_PORT=4001 npm run serve:import` and set `REACT_APP_LIVE_API=http://localhost:4001/api/fieldworker` for the front end. Always do one dry run of your exact PDF before presenting: real forms with tables or dense layouts can need manual fixes, which is what the review screen is for.
+Port 4100 busy: `PORT=4101 npm run serve:import` and start the front end with `REACT_APP_LIVE_IMPORT_URL=http://127.0.0.1:4101`. See `../RUN_LOCAL.md` ("Live import mode"). Always do one dry run of your exact PDF before presenting: real forms with tables or dense layouts can need manual fixes, which is what the review screen is for.

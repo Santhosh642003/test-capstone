@@ -49,6 +49,19 @@ The first compile takes ~1 minute ("Compiled with warnings" is normal: the warni
 5. **Customer view (preview)** tab: pick business type + state, **Subscribe** to a pack (its forms appear "via pack"), then **Unsubscribe** — the form that was subscribed individually stays.
 6. **Reset demo data** (top right of Form Packs) restores the starting state.
 
+## 1b. Live import mode (real model on your own PDF, no sign-in, no database)
+Use this to show the real model converting a blank PDF you choose. It needs the Azure OpenAI settings; the plain demo above does not.
+
+1. In `backend/`: `cp .env.example .env` (once) and fill in `FOUNDRY_API_KEY`, `FOUNDRY_URL` (base ending `/openai/v1`), optionally `FOUNDRY_LLM_MODEL`, and set **`FW_ENV=dev`**. Run `npm run check:env` to see what is missing (it never prints values).
+2. **Terminal 1, backend:** `npm run serve:import`. It prints one line starting `LOCAL DEV SERVER: the import API is running with the AUTH BYPASS ON…`, then the address (default `http://127.0.0.1:4100`; `PORT=<n>` changes the port). It binds to 127.0.0.1 only, accepts browser calls only from `http://localhost:3000` and `http://127.0.0.1:3000`, serves only `POST` and `GET /api/fieldworker/task_form/import…`, uses no SQL and stores no PDF, and refuses to start when `NODE_ENV=production` or `FW_ENV` is `prod` or unset.
+3. **Terminal 2, frontend:** `npm run start:live` (sets `REACT_APP_DEMO=1` and `REACT_APP_LIVE_IMPORT_URL=http://127.0.0.1:4100`). Open http://localhost:3000 → **Import Form**. A blue banner says "Live model import. Publish and form packs are simulated."
+4. Drop or choose a blank PDF (text-based, up to 20 MB and 30 pages). Expect roughly 15–60 s per 5 pages. The review screens (Fields with flags, Builder, Preview, and the PDF pane showing your file) then show what the model returned. If the server is not running, or the job fails, the upload page shows an error saying so.
+
+If you changed the port, start the front end yourself: `REACT_APP_DEMO=1 REACT_APP_LIVE_IMPORT_URL=http://127.0.0.1:<port> npm run start` (on Windows cmd use `set` first). Without `REACT_APP_LIVE_IMPORT_URL`, the app behaves as the plain demo (canned response; it refuses to "convert" a PDF you drop).
+
+**Real in live mode:** the PDF upload, the model call to Azure OpenAI, the parse/repair/validation, the deterministic PDF-text checks and flags, and the review, edit, Builder and Preview screens.
+**Simulated in live mode:** Publish (writes only to the browser's localStorage, not a database), Form Packs and the Customer view (in-browser data), and the two "Replay"/"Use sample" buttons (saved drafts). The sign-in is skipped.
+
 ## 2. Backend tests (≈ 2 min)
 ```bash
 cd AIForms/backend
@@ -59,25 +72,29 @@ npm test
 (`PUPPETEER_SKIP_DOWNLOAD` stops npm from downloading a ~150 MB Chromium the tests don't need.)
 Copying `.env.example` to `.env` is **not** required for the tests.
 
-**Passing looks like:** 22 lines starting with `ok 1 - …` … `ok 22 - …` and at the end
+Set `MIS_COMPANY_ID=2000` for the run (there is no default company id; without it two MIS-admin tests fail): Mac/Linux `MIS_COMPANY_ID=2000 npm test`; Windows PowerShell `$env:MIS_COMPANY_ID=2000; npm test`; cmd `set MIS_COMPANY_ID=2000 && npm test`.
+
+**Passing looks like:** a long list of `ok …` lines and at the end
 ```
-# tests 22
-# pass 22
+# tests 128
+# pass 128
 # fail 0
 ```
-A few `Warning: Cannot polyfill DOMMatrix / Path2D` lines are harmless (an optional pdf.js dependency).
+(The count grows as tests are added; what matters is `# fail 0`.) A few `Warning: Cannot polyfill DOMMatrix / Path2D` lines are harmless (an optional pdf.js dependency).
 
 ## 3. What is real vs simulated  (say this in the meeting)
-- **Demo mode** (`npm run start:demo`): the "AI" is a **canned model response** for the bundled sample PDF — *any* PDF you upload returns the same draft. Published forms and packs are stored in the **browser's localStorage**; there is no server.
+- **Plain demo mode** (`npm run start:demo`): the "AI" is a **canned model response** for the bundled sample PDF. The two sample buttons replay saved drafts (one is an unedited capture of a real GPT-4.1 response for the sample); a PDF you drop yourself is **refused**, not converted. Published forms and packs are stored in the **browser's localStorage**; there is no server.
+- **Live import mode** (section 1b): the model call, validation and review are real; publish, packs and the customer view are still simulated.
 - The UI itself is real: PDF rendering, field editing, Form.io builder/preview, validation, publish dialog, pack rules.
 - **Backend tests** use a **stubbed model, stubbed SQL and stubbed blob storage**.
-- **Nothing has run against Azure OpenAI, the real SQL Server, Azure Blob, or real state PDFs.** There are no real accuracy, cost or speed numbers yet. The only gold form is the fictional sample.
+- **Real model runs exist:** `smoke:model` was run against the real `gpt-4.1` deployment on three public forms (NJ A7UIR, Indiana 51041, Texas H1700-3), 3 runs per prompt version. The results are in `backend/eval/results/` (`compare.md` and the per-prompt files); they count flags, invented options, dropped blocks and run-to-run stability, not accuracy.
+- **Never run:** the SQL migration `backend/db/mssql/002_form_packs.sql`, real SQL Server and Azure Blob use by these routes, and a real MSAL token against them. **No gold-based accuracy score (recall, type, option, required) exists for any real form**; the only gold file is the fictional sample.
 - The FieldWorker customer app (FWApp) Form Packs section is not built; the "Customer view (preview)" tab only shows the intended behaviour.
 
 ## 4. Real mode: first run against Azure OpenAI (not needed for the meeting)
 In `backend/`: `cp .env.example .env`, fill in `FOUNDRY_API_KEY`, `FOUNDRY_URL` (base ending `/openai/v1`), optionally `FOUNDRY_LLM_MODEL` (your deployment name) and `FW_ENV=dev`, then run in order:
 `npm run check:env` → `npm run smoke:model` → `npm run eval:forms` → `npm run e2e:import`.
-Success output, the top failure messages and the dev-only `DEV_AUTH_BYPASS` flag are described in `backend/FORM_INGESTION.md` ("First real run"). **These scripts were only exercised against a local mock server, not against Azure.** No script runs the SQL migration; `check:env` prints the exact command and target database for you to confirm.
+Success output, the top failure messages and the dev-only `DEV_AUTH_BYPASS` flag are described in `backend/FORM_INGESTION.md` ("First real run"). `smoke:model` has been run against the real deployment (see `backend/eval/results/`); `eval:forms` scores against gold files, and the only gold file is the fictional sample, so it gives no real accuracy number. No script runs the SQL migration; `check:env` prints the exact command and target database for you to confirm.
 
 ### Other real-mode settings
 See `frontend/.env.example` / `backend/.env.example` (placeholders; values marked DEMO vs REAL) and `backend/FORM_INGESTION.md` (SQL migration `backend/db/mssql/002_form_packs.sql`, endpoints, config). Needs the dev Azure key, database and blob container.
@@ -94,10 +111,11 @@ See `frontend/.env.example` / `backend/.env.example` (placeholders; values marke
 | Builder/preview look unstyled | You're offline or `cdn.form.io` is blocked. |
 | You see the Microsoft sign-in card instead of Import Form | You started with `npm start` instead of `npm run start:demo`. |
 | Console shows "Can't perform a React state update on an unmounted component" | Known, harmless dev-mode warning. |
+| Live mode: "Cannot reach the live import server" | `npm run serve:import` is not running (or is on another port). Start it in `backend/`; it needs `FOUNDRY_API_KEY`, `FOUNDRY_URL` and `FW_ENV=dev` in `backend/.env`. |
 | `npm test`: "Cannot find module" for something | You're in the wrong folder (must be `AIForms/backend`) or `npm install` didn't finish. |
 
 ## 6. Avoid these live
 - Every menu item **other than Import Form and Form Packs** (Billing, Dashboards, …) calls real Azure services and will error in demo mode. Don't click them; the DEV/TEST/PROD switch does nothing useful here either.
 - In the Publish dialog, **Form type** and **Company type** open dropdown lists; click an empty part of the dialog title to close one before filling the next field.
 - Builder tab takes a couple of seconds the first time. Don't resize the window while the PDF is rendering.
-- Don't claim the AI result is from a live model — it's simulated in this mode.
+- In plain demo mode don't claim the AI result is from a live model: it is canned. Only say "live" when `npm run start:live` and `npm run serve:import` are both running and the banner is visible.
